@@ -79,6 +79,7 @@
 !*.go
 !install.*
 !NOTICE.md
+!.gitattributes
 # .gitignores/sample.gitignore
 !sample/
 !sample/sample.*.md
