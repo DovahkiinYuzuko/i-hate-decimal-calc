@@ -2,12 +2,14 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"sort"
 	"strings"
 	"time"
 
@@ -19,6 +21,7 @@ func main() {
 	var nameFilter string
 	var jobs int
 	var verbose bool
+	var executedManifestPath string
 
 	flag.StringVar(&categoryFilter, "c", "", "Filter test cases by category name or number (e.g. '01_arithmetic' or '10')")
 	flag.StringVar(&categoryFilter, "category", "", "Filter test cases by category name or number")
@@ -28,6 +31,7 @@ func main() {
 	flag.IntVar(&jobs, "jobs", 0, "Number of concurrent workers")
 	flag.BoolVar(&verbose, "v", false, "Verbose output (print passed cases in detail)")
 	flag.BoolVar(&verbose, "verbose", false, "Verbose output")
+	flag.StringVar(&executedManifestPath, "executed-manifest", "", "Optional path to write executed E2E case ID manifest JSON")
 	flag.Parse()
 
 	if jobs <= 0 {
@@ -119,6 +123,14 @@ func main() {
 		}
 	}
 
+	if executedManifestPath != "" {
+		if err := writeExecutedManifest(executedManifestPath, results); err != nil {
+			fmt.Fprintf(os.Stderr, "Warning: failed to write executed manifest to %s: %v\n", executedManifestPath, err) // txthc-ignore
+		} else {
+			fmt.Printf("Executed E2E manifest written to: %s\n", executedManifestPath)
+		}
+	}
+
 	fmt.Println("\n============================================================")
 	if len(failedCases) == 0 {
 		fmt.Printf("\x1b[32m[TEST SUMMARY] SUCCESS: All %d tests passed, 0 failed in %v\x1b[0m\n",
@@ -204,4 +216,51 @@ func indent(s string, prefix string) string {
 		lines[i] = prefix + l
 	}
 	return strings.Join(lines, "\n")
+}
+
+type executedManifest struct {
+	SchemaVersion string   `json:"schema_version"`
+	GeneratedAt   string   `json:"generated_at"`
+	TotalCases    int      `json:"total_cases"`
+	PassedCount   int      `json:"passed_count"`
+	FailedCount   int      `json:"failed_count"`
+	PassedIDs     []string `json:"passed_ids"`
+	FailedIDs     []string `json:"failed_ids"`
+}
+
+func writeExecutedManifest(manifestPath string, results []runner.TestResult) error {
+	passedIDs := make([]string, 0, len(results))
+	failedIDs := make([]string, 0)
+	for _, r := range results {
+		if r.Passed {
+			passedIDs = append(passedIDs, r.Case.ID)
+		} else {
+			failedIDs = append(failedIDs, r.Case.ID)
+		}
+	}
+	sort.Strings(passedIDs)
+	sort.Strings(failedIDs)
+
+	manifest := executedManifest{
+		SchemaVersion: "1.0",
+		GeneratedAt:   time.Now().UTC().Format(time.RFC3339),
+		TotalCases:    len(results),
+		PassedCount:   len(passedIDs),
+		FailedCount:   len(failedIDs),
+		PassedIDs:     passedIDs,
+		FailedIDs:     failedIDs,
+	}
+
+	if dir := filepath.Dir(manifestPath); dir != "" && dir != "." {
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			return err
+		}
+	}
+
+	data, err := json.MarshalIndent(manifest, "", "  ")
+	if err != nil {
+		return err
+	}
+	data = append(data, '\n')
+	return os.WriteFile(manifestPath, data, 0644)
 }

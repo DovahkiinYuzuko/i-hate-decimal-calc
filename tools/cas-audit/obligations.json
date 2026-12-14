@@ -1,0 +1,5292 @@
+{
+  "schema_version": "1.0",
+  "dimensions": [
+    "input_contract",
+    "mathematical_guarantee",
+    "algorithm_boundary",
+    "output_contract",
+    "verification_path"
+  ],
+  "states": [
+    "derived",
+    "specified",
+    "implemented",
+    "executed",
+    "mutation_checked"
+  ],
+  "features": [
+    {
+      "feature_id": "abelian_group_structure",
+      "aliases": [
+        "abelian_group_structure"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-ABELIAN_GROUP_STRUCTURE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "abelian_group_structure の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "abelian_group_structure がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT60-004",
+            "CAT60-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_matrix_integer_test.go::TestEvalAbelianGroupStructure"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "abs",
+      "aliases": [
+        "abs"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-ABS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "abs の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "abs がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT92-001",
+            "CAT05-001",
+            "CAT05-002",
+            "CAT05-003",
+            "CAT05-004"
+          ],
+          "go_tests": [
+            "internal/calc/assumption_test.go::TestAssumption_EvalIntegration",
+            "internal/calc/closed_domain_test.go::TestPuiseuxClosedDomainArithmetic",
+            "internal/calc/eval_integration_test.go::TestEvalIntegration_LogBaseConsistency"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "alg_inv",
+      "aliases": [
+        "alg_inv"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-ALG_INV-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "alg_inv の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "alg_inv がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT39-002",
+            "CAT39-003",
+            "CAT39-006"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "alg_real",
+      "aliases": [
+        "alg_real"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-ALG_REAL-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "alg_real の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "alg_real が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/eval_integration_issue162_test.go::TestIntegration_Issue162_REPL"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "apart",
+      "aliases": [
+        "apart"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-APART-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "apart の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "apart がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT26-001",
+            "CAT26-002",
+            "CAT26-005",
+            "CAT26-006",
+            "CAT26-007"
+          ],
+          "go_tests": [
+            "internal/calc/eval_rational_func_test.go::TestEvalApart_DistinctLinear",
+            "internal/calc/eval_rational_func_test.go::TestEvalApart_ImproperFraction",
+            "internal/calc/eval_rational_func_test.go::TestEvalApart_RepeatedFactor"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "arg",
+      "aliases": [
+        "arg"
+      ],
+      "category": "3.2 Trigonometric, Logarithmic & Complex Functions",
+      "obligations": [
+        {
+          "id": "OBL-ARG-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "arg の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "arg がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT04-005",
+            "CAT04-006",
+            "CAT13-015"
+          ],
+          "go_tests": [
+            "internal/calc/complex_polar_test.go::TestArg_Axis",
+            "internal/calc/complex_polar_test.go::TestArg_Quadrants_SpecialAngles",
+            "internal/calc/exam_test.go::TestAdvancedCompetitionCookbook"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "asin",
+      "aliases": [
+        "asin",
+        "acos",
+        "atan"
+      ],
+      "category": "3.2 Trigonometric, Logarithmic & Complex Functions",
+      "obligations": [
+        {
+          "id": "OBL-ASIN-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "asin の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "asin がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT04-021",
+            "CAT04-022",
+            "CAT04-023",
+            "CAT04-024",
+            "CAT04-025"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestEval_InverseTrig",
+            "internal/calc/eval_test.go::TestEval_DegreeMode",
+            "internal/calc/registry_test.go::TestRegistry_ValidateFuncArgs_Constraints"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "assume",
+      "aliases": [
+        "assume"
+      ],
+      "category": "3.3 Symbolic Assumptions System",
+      "obligations": [
+        {
+          "id": "OBL-ASSUME-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "assume の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "assume がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT92-010",
+            "CAT20-001",
+            "CAT20-002",
+            "CAT20-003",
+            "CAT20-004"
+          ],
+          "go_tests": [
+            "internal/calc/assumption_test.go::TestAssumption_DeductionAndConsistency",
+            "internal/calc/assumption_test.go::TestAssumption_EvalIntegration",
+            "cmd/ihd/repl_history_test.go::TestSession_SaveLoadClear"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "assumptions",
+      "aliases": [
+        "assumptions"
+      ],
+      "category": "3.3 Symbolic Assumptions System",
+      "obligations": [
+        {
+          "id": "OBL-ASSUMPTIONS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "assumptions の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "assumptions がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT92-010"
+          ],
+          "go_tests": [
+            "internal/calc/assumption_test.go::TestAssumption_EvalIntegration",
+            "cmd/ihd/repl_history_test.go::TestSession_SaveLoadClear"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "bayes",
+      "aliases": [
+        "bayes"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-BAYES-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "bayes の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "bayes が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/prob_test.go::TestBayes",
+            "internal/calc/prob_test.go::TestBayesErrors",
+            "cmd/ihd/integration_test.go::TestIntegration_SpecificationExamples"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "bell",
+      "aliases": [
+        "bell"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-BELL-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "bell の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "bell がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-006",
+            "CAT88-021"
+          ],
+          "go_tests": [
+            "internal/calc/eval_fps_test.go::TestCombinatorics",
+            "internal/calc/fuzz_sympy_client_test.go::TestSymPyClient_Combinatorics_Differential"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "bernoulli",
+      "aliases": [
+        "bernoulli"
+      ],
+      "category": "4.3 Special Functions, Piecewise Algebra & Discrete Summation",
+      "obligations": [
+        {
+          "id": "OBL-BERNOULLI-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "bernoulli の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "bernoulli がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT37-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_special_funcs_test.go::TestEvalSpecialFuncs"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "beta",
+      "aliases": [
+        "beta"
+      ],
+      "category": "4.3 Special Functions, Piecewise Algebra & Discrete Summation",
+      "obligations": [
+        {
+          "id": "OBL-BETA-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "beta の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "beta がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT37-003",
+            "CAT37-004"
+          ],
+          "go_tests": [
+            "internal/calc/eval_special_funcs_test.go::TestEvalSpecialFuncs"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "bin",
+      "aliases": [
+        "bin"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-BIN-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "bin の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "bin がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT63-008"
+          ],
+          "go_tests": [
+            "internal/calc/eval_number_theory_test.go::TestBaseConversion"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "binom",
+      "aliases": [
+        "binom"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-BINOM-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "binom の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "binom が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/eval_rsolve_test.go::TestRSolve_Resonance_FourFoldRoot_Constant",
+            "internal/calc/prob_test.go::TestBinomPMF",
+            "internal/calc/prob_test.go::TestBinomErrors"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "cad",
+      "aliases": [
+        "cad"
+      ],
+      "category": "3.4 Real Algebraic Geometry, Mathematical Logic & Quantifier Elimination",
+      "obligations": [
+        {
+          "id": "OBL-CAD-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "cad の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "cad がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT44-007"
+          ],
+          "go_tests": [
+            "internal/calc/eval_cad_test.go::TestCad_CADDecompose_Builtin",
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "catalan",
+      "aliases": [
+        "catalan"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-CATALAN-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "catalan の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "catalan がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-007",
+            "CAT88-019"
+          ],
+          "go_tests": [
+            "internal/calc/eval_fps_test.go::TestCombinatorics",
+            "internal/calc/fuzz_sympy_client_test.go::TestSymPyClient_Combinatorics_Differential"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "cbrt",
+      "aliases": [
+        "cbrt"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-CBRT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "cbrt の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "cbrt がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT05-006",
+            "CAT05-007",
+            "CAT05-008",
+            "CAT05-009",
+            "CAT06-001"
+          ],
+          "go_tests": [
+            "internal/calc/approx_test.go::TestApprox_Basic",
+            "internal/calc/eval_alg_number_test.go::TestAlgebraicNumber_Inverse",
+            "internal/calc/eval_test.go::TestEval_Cbrt"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "cfrac",
+      "aliases": [
+        "cfrac"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-CFRAC-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "cfrac の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "cfrac がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT19-001",
+            "CAT19-002",
+            "CAT19-003",
+            "CAT19-004",
+            "CAT19-005"
+          ],
+          "go_tests": [
+            "internal/calc/cfrac_test.go::TestCFrac_Rational",
+            "internal/calc/cfrac_test.go::TestCFrac_Sqrt",
+            "internal/calc/cfrac_test.go::TestCFrac_Errors"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "cholesky",
+      "aliases": [
+        "cholesky"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-CHOLESKY-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "cholesky の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "cholesky がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT35-003",
+            "CAT35-007"
+          ],
+          "go_tests": [
+            "internal/calc/eval_matrix_decomp_test.go::TestCholeskyAndLDLT"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "chromatic_poly",
+      "aliases": [
+        "chromatic_poly"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-CHROMATIC_POLY-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "chromatic_poly の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "chromatic_poly がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT91-009",
+            "CAT91-010",
+            "CAT87-003",
+            "CAT87-010"
+          ],
+          "go_tests": [
+            "internal/calc/eval_graph_test.go::TestChromaticPolynomial"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-CHROMATIC-POLY-ALPHA-VAR",
+          "dimension": "input_contract",
+          "summary": "任意変数名（k, t 等）指定時の循環参照回避と α変換保存（bug-04）",
+          "status": "executed",
+          "spec": "chromatic_poly([[0,1,1],[1,0,1],[1,1,0]], k) == 2*k - 3*k^2 + k^3 および変数 t への変換同型",
+          "e2e_ids": [
+            "CAT91-009",
+            "CAT91-010"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "circle_concyclic",
+      "aliases": [
+        "circle_concyclic"
+      ],
+      "category": "5.2 Computational Geometry",
+      "obligations": [
+        {
+          "id": "OBL-CIRCLE_CONCYCLIC-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "circle_concyclic の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "circle_concyclic が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/wu_test.go::TestWuGeometryPredicates"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "circle_intersect",
+      "aliases": [
+        "circle_intersect"
+      ],
+      "category": "5.2 Computational Geometry",
+      "obligations": [
+        {
+          "id": "OBL-CIRCLE_INTERSECT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "circle_intersect の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "circle_intersect がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT14-002",
+            "CAT14-003",
+            "CAT13-013"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestGeometryBuiltins"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "clear_assumptions",
+      "aliases": [
+        "clear_assumptions"
+      ],
+      "category": "3.3 Symbolic Assumptions System",
+      "obligations": [
+        {
+          "id": "OBL-CLEAR_ASSUMPTIONS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "clear_assumptions の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "clear_assumptions がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT92-010"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "clifford",
+      "aliases": [
+        "clifford"
+      ],
+      "category": "5.4 Clifford Geometric Algebra & Binary Cyclotomic Quantum Circuit Verification",
+      "obligations": [
+        {
+          "id": "OBL-CLIFFORD-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "clifford の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "clifford が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/handlers_clifford_quantum_test.go::TestHandlers_Clifford",
+            "cmd/ihd/main_test.go::TestCLI_CliffordGeometricAlgebra",
+            "cmd/ihd/main_test.go::TestCLI_Clifford_Quantum_Adversarial"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "clifford_contract",
+      "aliases": [
+        "clifford_contract"
+      ],
+      "category": "5.4 Clifford Geometric Algebra & Binary Cyclotomic Quantum Circuit Verification",
+      "obligations": [
+        {
+          "id": "OBL-CLIFFORD_CONTRACT-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "clifford_contract の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "clifford_contract が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/handlers_clifford_quantum_test.go::TestHandlers_Clifford",
+            "cmd/ihd/main_test.go::TestCLI_CliffordGeometricAlgebra"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "clifford_dual",
+      "aliases": [
+        "clifford_dual"
+      ],
+      "category": "5.4 Clifford Geometric Algebra & Binary Cyclotomic Quantum Circuit Verification",
+      "obligations": [
+        {
+          "id": "OBL-CLIFFORD_DUAL-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "clifford_dual の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "clifford_dual が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/handlers_clifford_quantum_test.go::TestHandlers_Clifford",
+            "cmd/ihd/main_test.go::TestCLI_CliffordGeometricAlgebra"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "clifford_wedge",
+      "aliases": [
+        "clifford_wedge"
+      ],
+      "category": "5.4 Clifford Geometric Algebra & Binary Cyclotomic Quantum Circuit Verification",
+      "obligations": [
+        {
+          "id": "OBL-CLIFFORD_WEDGE-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "clifford_wedge の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "clifford_wedge が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/handlers_clifford_quantum_test.go::TestHandlers_Clifford",
+            "cmd/ihd/main_test.go::TestCLI_CliffordGeometricAlgebra"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "collinear",
+      "aliases": [
+        "collinear"
+      ],
+      "category": "5.2 Computational Geometry",
+      "obligations": [
+        {
+          "id": "OBL-COLLINEAR-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "collinear の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "collinear が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/wu_test.go::TestWuGeometryPredicates"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "convert_unit",
+      "aliases": [
+        "convert_unit"
+      ],
+      "category": "6.3 Physical Units & Dimensional Analysis",
+      "obligations": [
+        {
+          "id": "OBL-CONVERT_UNIT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "convert_unit の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "convert_unit がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT70-003",
+            "CAT70-004",
+            "CAT70-006",
+            "CAT70-009",
+            "CAT85-010"
+          ],
+          "go_tests": [
+            "internal/calc/eval_quantity_ops_test.go::TestEvalQuantity_ConvertUnit",
+            "internal/calc/eval_quantity_ops_test.go::TestEvalQuantity_Verify"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "crt",
+      "aliases": [
+        "crt"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-CRT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "crt の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "crt がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT24-004",
+            "CAT24-005",
+            "CAT24-006",
+            "CAT24-016",
+            "CAT24-017"
+          ],
+          "go_tests": [
+            "internal/calc/eval_number_theory_test.go::TestEvalCRT",
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains",
+            "internal/calc/projection_coverage_test.go::TestProjectionCoverage_Slice1_InvModAndCRT"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "delta",
+      "aliases": [
+        "delta"
+      ],
+      "category": "4.2 Differential Equations, Recurrences & Integral/Z Transforms",
+      "obligations": [
+        {
+          "id": "OBL-DELTA-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "delta の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "delta がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT72-013",
+            "CAT78-002",
+            "CAT78-026"
+          ],
+          "go_tests": [
+            "internal/calc/eval_elliptic_descent_test.go::TestComputeTwoDescentDiscriminants",
+            "internal/calc/eval_iztrans_test.go::TestEvalInvZTrans_BasicPoles",
+            "internal/calc/eval_iztrans_test.go::TestEvalInvZTrans_PolynomialDivision"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "det",
+      "aliases": [
+        "det"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-DET-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "det の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "det がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT92-005",
+            "CAT11-006",
+            "CAT11-007",
+            "CAT11-008",
+            "CAT13-008"
+          ],
+          "go_tests": [
+            "internal/calc/eval_matrix_decomp_test.go::TestSymbolicLaplaceLimit",
+            "internal/calc/eval_matrix_integer_test.go::TestComputeHNF",
+            "internal/calc/eval_matrix_integer_test.go::TestComputeSNF"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-DET-HIDDEN-ZERO-PIVOT",
+          "dimension": "algorithm_boundary",
+          "summary": "特殊角・三角恒等式による隠れゼロピボット行列式の厳密 0 簡約",
+          "status": "executed",
+          "spec": "det([[sin(x)^2 + cos(x)^2 - 1, 1], [0, 1]]) == 0",
+          "e2e_ids": [
+            "CAT86-008",
+            "CAT92-005"
+          ],
+          "go_tests": [
+            "internal/calc/issue205_1_regression_test.go::TestIssue205_HiddenZeroPivotTrigIdentity"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "dice_prob",
+      "aliases": [
+        "dice_prob"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-DICE_PROB-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "dice_prob の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "dice_prob がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT87-004",
+            "CAT87-005",
+            "CAT87-015"
+          ],
+          "go_tests": [
+            "internal/calc/prob_test.go::TestDiceProb"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "diff",
+      "aliases": [
+        "diff"
+      ],
+      "category": "4.1 Calculus, Limits, Series & Residues",
+      "obligations": [
+        {
+          "id": "OBL-DIFF-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "diff の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "diff がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT10-007",
+            "CAT10-008",
+            "CAT10-009",
+            "CAT10-010",
+            "DED-ALG-001"
+          ],
+          "go_tests": [
+            "internal/calc/closed_domain_test.go::TestPuiseuxClosedDomainArithmetic",
+            "internal/calc/eval_kovacic_test.go::TestEvalDSolve_KovacicIntegration",
+            "internal/calc/eval_ode_test.go::TestEvalDSolve_1stOrderLinearHomogeneous"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "digit_count",
+      "aliases": [
+        "digit_count"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-DIGIT_COUNT-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "digit_count の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "digit_count が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/format_stream_test.go::TestEvalDigitCountIntegration"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "div",
+      "aliases": [
+        "div",
+        "curl"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-DIV-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "div の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "div がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT12-013",
+            "CAT12-014"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestVectorCalculus",
+            "internal/calc/padic/padic_test.go::TestPadicArithmetic"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "dot",
+      "aliases": [
+        "dot",
+        "cross"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-DOT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "dot の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "dot がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT12-009",
+            "CAT12-010",
+            "CAT13-010",
+            "CAT13-011"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestVectorCalculus",
+            "internal/calc/exam_test.go::TestHighSchoolCookbook"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "dsolve",
+      "aliases": [
+        "dsolve"
+      ],
+      "category": "4.2 Differential Equations, Recurrences & Integral/Z Transforms",
+      "obligations": [
+        {
+          "id": "OBL-DSOLVE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "dsolve の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "dsolve がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT27-001",
+            "CAT27-002",
+            "CAT27-003",
+            "CAT27-004",
+            "CAT27-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_ode_test.go::TestEvalDSolve_1stOrderLinearHomogeneous",
+            "internal/calc/eval_ode_test.go::TestEvalDSolve_1stOrderLinearNonHomogeneous",
+            "internal/calc/eval_ode_test.go::TestEvalDSolve_2ndOrderDistinctReal"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ec_add",
+      "aliases": [
+        "ec_add"
+      ],
+      "category": "3.10 Elliptic Curves & Arithmetic Geometry",
+      "obligations": [
+        {
+          "id": "OBL-EC_ADD-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ec_add の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ec_add がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT64-008"
+          ],
+          "go_tests": [
+            "internal/calc/cas_certificates_test.go::TestEllipticAddVerificationAndLean",
+            "internal/calc/eval_elliptic_test.go::TestEllipticHandlersViaEval",
+            "internal/calc/eval_verify_test.go::TestVerifyEllipticAdd_WrongPointOnCurveRejected"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ec_generators",
+      "aliases": [
+        "ec_generators"
+      ],
+      "category": "3.10 Elliptic Curves & Arithmetic Geometry",
+      "obligations": [
+        {
+          "id": "OBL-EC_GENERATORS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ec_generators の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ec_generators がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT66-005",
+            "CAT66-007",
+            "CAT66-009"
+          ],
+          "go_tests": [
+            "internal/calc/eval_elliptic_descent_test.go::TestEvalEcRankBoundAndGenerators",
+            "internal/calc/eval_elliptic_descent_test.go::TestEllipticDescentVerify"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ec_mul",
+      "aliases": [
+        "ec_mul"
+      ],
+      "category": "3.10 Elliptic Curves & Arithmetic Geometry",
+      "obligations": [
+        {
+          "id": "OBL-EC_MUL-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "ec_mul の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "ec_mul が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/eval_elliptic_test.go::TestEllipticHandlersViaEval"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ec_p_add",
+      "aliases": [
+        "ec_p_add"
+      ],
+      "category": "3.10 Elliptic Curves & Arithmetic Geometry",
+      "obligations": [
+        {
+          "id": "OBL-EC_P_ADD-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ec_p_add の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ec_p_add がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT57-003"
+          ],
+          "go_tests": [
+            "internal/calc/eval_elliptic_finite_test.go::TestEvalFiniteEllipticHandlers"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ec_p_mul",
+      "aliases": [
+        "ec_p_mul"
+      ],
+      "category": "3.10 Elliptic Curves & Arithmetic Geometry",
+      "obligations": [
+        {
+          "id": "OBL-EC_P_MUL-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ec_p_mul の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ec_p_mul がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT57-004",
+            "CAT57-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_elliptic_finite_test.go::TestEvalFiniteEllipticHandlers"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ec_p_order",
+      "aliases": [
+        "ec_p_order"
+      ],
+      "category": "3.10 Elliptic Curves & Arithmetic Geometry",
+      "obligations": [
+        {
+          "id": "OBL-EC_P_ORDER-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ec_p_order の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ec_p_order がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT57-001",
+            "CAT57-006",
+            "CAT57-007",
+            "CAT57-008",
+            "CAT57-009"
+          ],
+          "go_tests": [
+            "internal/calc/eval_elliptic_finite_test.go::TestEvalFiniteEllipticHandlers"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ec_p_trace",
+      "aliases": [
+        "ec_p_trace"
+      ],
+      "category": "3.10 Elliptic Curves & Arithmetic Geometry",
+      "obligations": [
+        {
+          "id": "OBL-EC_P_TRACE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ec_p_trace の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ec_p_trace がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT57-002"
+          ],
+          "go_tests": [
+            "internal/calc/eval_elliptic_finite_test.go::TestEvalFiniteEllipticHandlers"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ec_rank_bound",
+      "aliases": [
+        "ec_rank_bound"
+      ],
+      "category": "3.10 Elliptic Curves & Arithmetic Geometry",
+      "obligations": [
+        {
+          "id": "OBL-EC_RANK_BOUND-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ec_rank_bound の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ec_rank_bound がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT66-001",
+            "CAT66-002",
+            "CAT66-003",
+            "CAT66-004",
+            "CAT66-006"
+          ],
+          "go_tests": [
+            "internal/calc/eval_elliptic_descent_test.go::TestEvalEcRankBoundAndGenerators",
+            "internal/calc/eval_elliptic_descent_test.go::TestEllipticDescentVerify",
+            "internal/calc/eval_elliptic_descent_test.go::TestEllipticDescentTrace"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ec_torsion",
+      "aliases": [
+        "ec_torsion"
+      ],
+      "category": "3.10 Elliptic Curves & Arithmetic Geometry",
+      "obligations": [
+        {
+          "id": "OBL-EC_TORSION-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "ec_torsion の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "ec_torsion が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/eval_elliptic_test.go::TestEllipticHandlersViaEval"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "eigenvals",
+      "aliases": [
+        "eigenvals"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-EIGENVALS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "eigenvals の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "eigenvals がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT56-004",
+            "CAT30-003",
+            "CAT30-004",
+            "CAT30-005",
+            "CAT30-006"
+          ],
+          "go_tests": [
+            "internal/calc/eval_eigen_test.go::TestEvalEigenvals",
+            "internal/calc/eval_eigen_test.go::TestEvalEigenvals_CubicExact",
+            "internal/calc/eval_quartic_test.go::TestEigenvalues_4x4_Matrix"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "eigenvects",
+      "aliases": [
+        "eigenvects"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-EIGENVECTS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "eigenvects の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "eigenvects がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT30-009",
+            "CAT30-010",
+            "CAT30-011",
+            "CAT30-012"
+          ],
+          "go_tests": [
+            "internal/calc/eval_eigen_test.go::TestEvalEigenvects"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "equal_length",
+      "aliases": [
+        "equal_length",
+        "equal_length_sq"
+      ],
+      "category": "5.2 Computational Geometry",
+      "obligations": [
+        {
+          "id": "OBL-EQUAL_LENGTH-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "equal_length の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "equal_length がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT72-011"
+          ],
+          "go_tests": [
+            "internal/calc/wu_test.go::TestWuGeometryPredicates"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "erf",
+      "aliases": [
+        "erf"
+      ],
+      "category": "4.3 Special Functions, Piecewise Algebra & Discrete Summation",
+      "obligations": [
+        {
+          "id": "OBL-ERF-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "erf の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "erf がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT59-003",
+            "CAT59-004",
+            "CAT59-011"
+          ],
+          "go_tests": [
+            "internal/calc/eval_risch_test.go::TestRisch_IntegrationDispatch",
+            "internal/calc/eval_transcendental_test.go::TestEvalErf_SpecialValues",
+            "internal/calc/eval_transcendental_test.go::TestDifferentiateTranscendental"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "exists",
+      "aliases": [
+        "exists"
+      ],
+      "category": "3.4 Real Algebraic Geometry, Mathematical Logic & Quantifier Elimination",
+      "obligations": [
+        {
+          "id": "OBL-EXISTS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "exists の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "exists がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT64-003",
+            "CAT64-004",
+            "CAT64-006",
+            "CAT64-007",
+            "CAT64-010"
+          ],
+          "go_tests": [
+            "internal/calc/cad_qe_sturm_test.go::TestCAD_QE_CubicRealRoots",
+            "internal/calc/eval_qe_test.go::TestQEClosedSentences",
+            "internal/calc/eval_qe_test.go::TestQEParametric"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "exp",
+      "aliases": [
+        "exp"
+      ],
+      "category": "3.2 Trigonometric, Logarithmic & Complex Functions",
+      "obligations": [
+        {
+          "id": "OBL-EXP-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "exp の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "exp がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT21-010",
+            "CAT28-002",
+            "CAT42-005",
+            "CAT42-006",
+            "CAT42-007"
+          ],
+          "go_tests": [
+            "internal/calc/certificate_test.go::TestCertificate_Impossibility",
+            "internal/calc/eval_fps_test.go::TestDenseFPS_Log_Exp_Roundtrip",
+            "internal/calc/eval_fps_test.go::TestDenseFPS_Preconditions"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "expand",
+      "aliases": [
+        "expand"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-EXPAND-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "expand の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "expand がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT92-008",
+            "CAT10-001",
+            "CAT10-002",
+            "CAT10-003",
+            "DED-ALG-002"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestEval_Expand",
+            "internal/calc/eval_test.go::TestEval_MultivariateCommutativeCancellation",
+            "internal/calc/exam_test.go::TestAdvancedCompetitionCookbook"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "expect",
+      "aliases": [
+        "expect"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-EXPECT-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "expect の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "expect が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/prob_test.go::TestExpectation",
+            "internal/calc/registry_test.go::TestRegistry_BareDistributionSymbol_AllowedInExpression",
+            "cmd/ihd/integration_test.go::TestIntegration_SpecificationExamples"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "factor",
+      "aliases": [
+        "factor"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-FACTOR-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "factor の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "factor がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT92-008",
+            "CAT92-009",
+            "CAT48-006",
+            "CAT52-006",
+            "CAT52-007"
+          ],
+          "go_tests": [
+            "internal/calc/eval_iteration_test.go::TestEvalIteration_Table_Parallel",
+            "internal/calc/eval_verify_test.go::TestVerify_Factor",
+            "internal/calc/eval_verify_test.go::TestVerificationCertificate_VerifyTraceAndExplain"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-FACTOR-NOOP-ANCHOR",
+          "dimension": "verification_path",
+          "summary": "可約・既約アンカーのペアによる No-op 防止（factor）",
+          "status": "executed",
+          "spec": "可約3次式の分解往復と既約 x^2+1 / x^2+x+1 の不変性を検証する",
+          "e2e_ids": [
+            "CAT92-008",
+            "CAT92-009",
+            "MET-FAC-001",
+            "MET-FAC-002"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "fib",
+      "aliases": [
+        "fib",
+        "fibonacci"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-FIB-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "fib の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "fib がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT72-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_number_theory_test.go::TestEvalFib",
+            "internal/calc/vm_test.go::TestUserFunction_NamedAndRecursion"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "filter",
+      "aliases": [
+        "filter"
+      ],
+      "category": "6.1 Collection Manipulation & First-Class Lambda Expressions",
+      "obligations": [
+        {
+          "id": "OBL-FILTER-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "filter の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "filter がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT69-011"
+          ],
+          "go_tests": [
+            "internal/calc/eval_collection_test.go::TestEvalCollection_Filter",
+            "internal/calc/eval_collection_test.go::TestEvalCollection_Composition"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "find_min_poly",
+      "aliases": [
+        "find_min_poly"
+      ],
+      "category": "3.5 Lattice Basis Reduction & Integer Relations (LLL)",
+      "obligations": [
+        {
+          "id": "OBL-FIND_MIN_POLY-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "find_min_poly の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "find_min_poly がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT51-002",
+            "CAT51-003",
+            "CAT72-009",
+            "CAT78-003"
+          ],
+          "go_tests": [
+            "internal/calc/metamorphic_property_test.go::TestMetamorphic_MR5_DiophantinePellInvariants",
+            "internal/calc/metamorphic_property_test.go::TestMetamorphic_MR6_MinimalPolynomialInvariants"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "for",
+      "aliases": [
+        "for"
+      ],
+      "category": "6.2 CAS Iteration Control",
+      "obligations": [
+        {
+          "id": "OBL-FOR-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "for の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "for がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT67-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_elliptic_descent_test.go::TestIsQuarticRealSoluble",
+            "internal/calc/eval_iteration_test.go::TestEvalIteration_For_AccumulationAndSideEffects",
+            "internal/calc/eval_iteration_test.go::TestEvalIteration_For_OuterVariableProtected"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "forall",
+      "aliases": [
+        "forall"
+      ],
+      "category": "3.4 Real Algebraic Geometry, Mathematical Logic & Quantifier Elimination",
+      "obligations": [
+        {
+          "id": "OBL-FORALL-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "forall の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "forall がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT91-004",
+            "CAT91-005",
+            "CAT91-006",
+            "CAT91-007",
+            "CAT91-008"
+          ],
+          "go_tests": [
+            "internal/calc/cad_qe_sturm_test.go::TestCAD_QE_CubicRealRoots",
+            "internal/calc/eval_qe_test.go::TestQEClosedSentences",
+            "internal/calc/eval_qe_test.go::TestQEParametric"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "fourier_series",
+      "aliases": [
+        "fourier_series"
+      ],
+      "category": "4.1 Calculus, Limits, Series & Residues",
+      "obligations": [
+        {
+          "id": "OBL-FOURIER_SERIES-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "fourier_series の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "fourier_series がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT91-011",
+            "CAT33-001",
+            "CAT33-002",
+            "CAT33-003",
+            "CAT33-004"
+          ],
+          "go_tests": [
+            "internal/calc/eval_fourier_test.go::TestEvalFourierSeries",
+            "internal/calc/eval_fourier_test.go::TestEvalFourierSeriesErrors"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-FOURIER-SERIES-LIST-FORM",
+          "dimension": "input_contract",
+          "summary": "リスト形式引数 [t, pi, 3] と4引数形式の入力契約一致（bug-05）",
+          "status": "executed",
+          "spec": "fourier_series(t, [t, pi, 3]) が No-op にならず -sin(2*t) + 2*sin(t) + 2/3*sin(3*t) を返す",
+          "e2e_ids": [
+            "CAT91-011"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "fps_exp",
+      "aliases": [
+        "fps_exp"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-FPS_EXP-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "fps_exp の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "fps_exp がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-002",
+            "CAT88-022"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "fps_inv",
+      "aliases": [
+        "fps_inv"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-FPS_INV-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "fps_inv の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "fps_inv がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-001",
+            "CAT88-013",
+            "CAT88-023"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "fps_log",
+      "aliases": [
+        "fps_log"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-FPS_LOG-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "fps_log の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "fps_log がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-003",
+            "CAT88-014",
+            "CAT88-022"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "fps_sqrt",
+      "aliases": [
+        "fps_sqrt"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-FPS_SQRT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "fps_sqrt の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "fps_sqrt がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-004",
+            "CAT88-015"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "from_base",
+      "aliases": [
+        "from_base"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-FROM_BASE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "from_base の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "from_base がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT63-006",
+            "CAT63-007"
+          ],
+          "go_tests": [
+            "internal/calc/eval_number_theory_test.go::TestBaseConversion"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "from_cfrac",
+      "aliases": [
+        "from_cfrac"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-FROM_CFRAC-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "from_cfrac の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "from_cfrac がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT19-006"
+          ],
+          "go_tests": [
+            "internal/calc/cfrac_test.go::TestFromCFrac",
+            "internal/calc/cfrac_test.go::TestCFrac_Errors",
+            "internal/calc/cfrac_test.go::TestCFrac_BigInt"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "galois_group",
+      "aliases": [
+        "galois_group"
+      ],
+      "category": "3.8 Galois Theory, Solvability by Radicals & Abel-Ruffini Certificates",
+      "obligations": [
+        {
+          "id": "OBL-GALOIS_GROUP-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "galois_group の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "galois_group がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT78-021"
+          ],
+          "go_tests": [
+            "internal/calc/eval_galois_test.go::TestEvalGaloisGroupAndSolvability",
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains",
+            "internal/calc/verifier_governance_test.go::TestVerifierGovernance_LeanSafeguards"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "gamma",
+      "aliases": [
+        "gamma"
+      ],
+      "category": "4.3 Special Functions, Piecewise Algebra & Discrete Summation",
+      "obligations": [
+        {
+          "id": "OBL-GAMMA-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "gamma の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "gamma がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT37-001",
+            "CAT37-002",
+            "CAT37-007"
+          ],
+          "go_tests": [
+            "internal/calc/eval_special_funcs_test.go::TestEvalSpecialFuncs"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "gcd",
+      "aliases": [
+        "gcd",
+        "lcm"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-GCD-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "gcd の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "gcd がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT05-010",
+            "CAT05-011",
+            "CAT05-012",
+            "CAT06-004",
+            "CAT13-004"
+          ],
+          "go_tests": [
+            "internal/calc/eval_diophantine_test.go::TestSolveLinearDiophantineSingle",
+            "internal/calc/eval_groebner_test.go::TestGebauerMoller_PruningLogic",
+            "internal/calc/eval_number_theory_test.go::TestEvalCRT"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "geo_prove",
+      "aliases": [
+        "geo_prove"
+      ],
+      "category": "5.2 Computational Geometry",
+      "obligations": [
+        {
+          "id": "OBL-GEO_PROVE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "geo_prove の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "geo_prove がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT55-001",
+            "CAT55-002",
+            "CAT55-003",
+            "CAT55-004",
+            "CAT55-005"
+          ],
+          "go_tests": [
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains",
+            "internal/calc/lean_transpiler_test.go::TestGenerateLeanSource_RealAndGeometry",
+            "internal/calc/wu_test.go::TestWuGeoProveDSLMidpointTheorem"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "geom",
+      "aliases": [
+        "geom"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-GEOM-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "geom の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "geom が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/prob_test.go::TestGeomPMF",
+            "internal/calc/prob_test.go::TestGeomErrors",
+            "cmd/ihd/integration_test.go::TestIntegration_SpecificationExamples"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "gosper_sum",
+      "aliases": [
+        "gosper_sum"
+      ],
+      "category": "4.3 Special Functions, Piecewise Algebra & Discrete Summation",
+      "obligations": [
+        {
+          "id": "OBL-GOSPER_SUM-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "gosper_sum の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "gosper_sum がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT41-001",
+            "CAT41-004"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "grad",
+      "aliases": [
+        "grad"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-GRAD-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "grad の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "grad がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT12-012"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestVectorCalculus"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "graph_laplacian",
+      "aliases": [
+        "graph_laplacian"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-GRAPH_LAPLACIAN-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "graph_laplacian の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "graph_laplacian がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT87-011",
+            "CAT87-018"
+          ],
+          "go_tests": [
+            "internal/calc/eval_graph_test.go::TestGraphLaplacian"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "groebner",
+      "aliases": [
+        "groebner"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-GROEBNER-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "groebner の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "groebner がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT40-003",
+            "CAT34-001",
+            "CAT34-002",
+            "CAT34-003",
+            "CAT34-004"
+          ],
+          "go_tests": [
+            "internal/calc/eval_groebner_test.go::TestEvalGroebner_ViaEval",
+            "internal/calc/eval_groebner_test.go::TestEvalGroebner_GebauerMollerCriterion2",
+            "cmd/ihd/diff_cli_test.go::TestCLI_TraceFlag"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "hamming_dist",
+      "aliases": [
+        "hamming_dist"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-HAMMING_DIST-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "hamming_dist の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "hamming_dist がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-010",
+            "CAT88-018"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "hex",
+      "aliases": [
+        "hex"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-HEX-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "hex の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "hex がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT63-009"
+          ],
+          "go_tests": [
+            "internal/calc/eval_number_theory_test.go::TestBaseConversion"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "hnf",
+      "aliases": [
+        "hnf"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-HNF-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "hnf の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "hnf がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT60-001",
+            "CAT60-009",
+            "CAT60-011"
+          ],
+          "go_tests": [
+            "internal/calc/eval_matrix_integer_test.go::TestRectangularAndDegenerateMatrices",
+            "internal/calc/eval_verify_test.go::TestVerify_SNF_and_HNF",
+            "internal/calc/eval_verify_test.go::TestVerifyHNF_ForgedResultMatricesRejected"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "hnf_transform",
+      "aliases": [
+        "hnf_transform"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-HNF_TRANSFORM-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "hnf_transform の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "hnf_transform がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT60-006"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "hyper",
+      "aliases": [
+        "hyper"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-HYPER-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "hyper の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "hyper が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/prob_test.go::TestHyperPMF",
+            "internal/calc/prob_test.go::TestHyperErrors",
+            "cmd/ihd/integration_test.go::TestIntegration_SpecificationExamples"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ideal_colon",
+      "aliases": [
+        "ideal_colon"
+      ],
+      "category": "3.9 Multivariate Polynomial Ideals & Primary Decomposition (GTZ)",
+      "obligations": [
+        {
+          "id": "OBL-IDEAL_COLON-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ideal_colon の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ideal_colon がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT65-003"
+          ],
+          "go_tests": [
+            "internal/calc/eval_ideal_test.go::TestEvalString_IdealCommands",
+            "internal/calc/eval_ideal_test.go::TestIdealOperations_CLI_EndToEnd"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ideal_dimension",
+      "aliases": [
+        "ideal_dimension"
+      ],
+      "category": "3.9 Multivariate Polynomial Ideals & Primary Decomposition (GTZ)",
+      "obligations": [
+        {
+          "id": "OBL-IDEAL_DIMENSION-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ideal_dimension の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ideal_dimension がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT65-001"
+          ],
+          "go_tests": [
+            "internal/calc/eval_ideal_test.go::TestEvalString_IdealCommands",
+            "internal/calc/eval_ideal_test.go::TestIdealOperations_CLI_EndToEnd"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ideal_intersection",
+      "aliases": [
+        "ideal_intersection"
+      ],
+      "category": "3.9 Multivariate Polynomial Ideals & Primary Decomposition (GTZ)",
+      "obligations": [
+        {
+          "id": "OBL-IDEAL_INTERSECTION-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ideal_intersection の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ideal_intersection がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT65-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_ideal_test.go::TestIdealOperations_CLI_EndToEnd"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ideal_member",
+      "aliases": [
+        "ideal_member"
+      ],
+      "category": "3.9 Multivariate Polynomial Ideals & Primary Decomposition (GTZ)",
+      "obligations": [
+        {
+          "id": "OBL-IDEAL_MEMBER-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "ideal_member の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "ideal_member が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/eval_groebner_test.go::TestEvalIdealMember_Builtin",
+            "internal/calc/eval_groebner_test.go::TestEvalIdealMember_ZeroVectorScaling"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ideal_radical",
+      "aliases": [
+        "ideal_radical"
+      ],
+      "category": "3.9 Multivariate Polynomial Ideals & Primary Decomposition (GTZ)",
+      "obligations": [
+        {
+          "id": "OBL-IDEAL_RADICAL-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ideal_radical の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ideal_radical がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT65-002"
+          ],
+          "go_tests": [
+            "internal/calc/eval_ideal_test.go::TestEvalString_IdealCommands"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ideal_saturation",
+      "aliases": [
+        "ideal_saturation"
+      ],
+      "category": "3.9 Multivariate Polynomial Ideals & Primary Decomposition (GTZ)",
+      "obligations": [
+        {
+          "id": "OBL-IDEAL_SATURATION-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ideal_saturation の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ideal_saturation がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT65-004"
+          ],
+          "go_tests": [
+            "internal/calc/eval_ideal_test.go::TestEvalString_IdealCommands",
+            "internal/calc/eval_ideal_test.go::TestIdealOperations_CLI_EndToEnd"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "integrate",
+      "aliases": [
+        "integrate"
+      ],
+      "category": "4.1 Calculus, Limits, Series & Residues",
+      "obligations": [
+        {
+          "id": "OBL-INTEGRATE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "integrate の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "integrate がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT91-001",
+            "CAT91-002",
+            "DED-ALG-001",
+            "CAT21-001",
+            "CAT21-002"
+          ],
+          "go_tests": [
+            "internal/calc/eval_integration_test.go::TestEvalIntegration_Polynomial",
+            "internal/calc/eval_integration_test.go::TestEvalIntegration_Trig",
+            "internal/calc/eval_integration_test.go::TestEvalIntegration_RationalAndExp"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-INTEGRATE-BOUNDARY-POLE",
+          "dimension": "algorithm_boundary",
+          "summary": "積分区間内の極・特異点跨ぎ（Wester W2）の厳密発散検出",
+          "status": "executed",
+          "spec": "integrate(1/x^2, x, -1, 1) は原始関数代入 -2 を返さず発散エラーとなる",
+          "e2e_ids": [
+            "CAT91-001"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-INTEGRATE-ROUNDTRIP",
+          "dimension": "verification_path",
+          "summary": "不定積分結果の微分および非ゼロ保存確認",
+          "status": "executed",
+          "spec": "integrate(1/x^2, x) == -x^-1 であり 0 に崩壊しない",
+          "e2e_ids": [
+            "CAT91-002"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "interval",
+      "aliases": [
+        "interval"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-INTERVAL-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "interval の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "interval がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT91-013",
+            "CAT89-011",
+            "CAT89-012",
+            "CAT89-013",
+            "CAT89-014"
+          ],
+          "go_tests": [
+            "internal/calc/closed_domain_test.go::TestIntervalClosedDomainArithmetic",
+            "internal/calc/closed_domain_test.go::TestIssue163SubIssueRegressions",
+            "internal/calc/eval_cad_test.go::TestCad_1D_Quadratic_Strict"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-INTERVAL-OVERLAP-INDETERMINATE",
+          "dimension": "algorithm_boundary",
+          "summary": "重複区間の大小比較における不定性保持（bug-09）",
+          "status": "executed",
+          "spec": "interval(1, 3) < interval(2, 4) が false に潰れず関係式のまま保たれる",
+          "e2e_ids": [
+            "CAT91-013"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "inv",
+      "aliases": [
+        "inv"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-INV-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "inv の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "inv がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT91-012",
+            "CAT92-006",
+            "CAT11-009",
+            "CAT11-010",
+            "CTP-MAT-001"
+          ],
+          "go_tests": [
+            "internal/calc/eval_fps_test.go::TestDenseFPS_Preconditions",
+            "internal/calc/eval_test.go::TestEval_Matrix",
+            "internal/calc/eval_verify_test.go::TestVerify_MatrixInverse"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-INV-UNITS-FOLDING",
+          "dimension": "output_contract",
+          "summary": "物理単位付き行列の逆行列における次元べき乗畳み込み（bug-08）",
+          "status": "executed",
+          "spec": "inv([[1[m], 0], [0, 2[m]]]) の単位が 1/m に正しく簡約される",
+          "e2e_ids": [
+            "CAT91-012"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-INV-HIDDEN-ZERO-PIVOT",
+          "dimension": "algorithm_boundary",
+          "summary": "特殊角・三角恒等式による特異行列のゼロ除算パニック防止と拒絶",
+          "status": "executed",
+          "spec": "det == 0 となる三角恒等式行列で inv が特異行列エラーを返す",
+          "e2e_ids": [
+            "CAT86-009",
+            "CAT92-006"
+          ],
+          "go_tests": [
+            "internal/calc/issue205_1_regression_test.go::TestIssue205_HiddenZeroPivotTrigIdentity"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "inv_laplace",
+      "aliases": [
+        "inv_laplace"
+      ],
+      "category": "4.2 Differential Equations, Recurrences & Integral/Z Transforms",
+      "obligations": [
+        {
+          "id": "OBL-INV_LAPLACE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "inv_laplace の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "inv_laplace がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT28-004",
+            "CAT28-005",
+            "CAT28-006"
+          ],
+          "go_tests": [
+            "internal/calc/eval_laplace_test.go::TestEvalInvLaplace_Basic"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "inv_mod",
+      "aliases": [
+        "inv_mod"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-INV_MOD-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "inv_mod の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "inv_mod がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT24-001",
+            "CAT24-002",
+            "CAT24-003",
+            "CAT24-013",
+            "CAT24-014"
+          ],
+          "go_tests": [
+            "internal/calc/eval_number_theory_test.go::TestEvalInvMod",
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains",
+            "internal/calc/projection_coverage_test.go::TestProjectionCoverage_Slice1_InvModAndCRT"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "invariant_factors",
+      "aliases": [
+        "invariant_factors"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-INVARIANT_FACTORS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "invariant_factors の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "invariant_factors がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT60-003"
+          ],
+          "go_tests": [
+            "internal/calc/eval_matrix_integer_test.go::TestRectangularAndDegenerateMatrices"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "is_constructible",
+      "aliases": [
+        "is_constructible"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-IS_CONSTRUCTIBLE-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "is_constructible の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "is_constructible が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/eval_integration_issue162_test.go::TestIntegration_Issue162_REPL"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "is_prime",
+      "aliases": [
+        "is_prime"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-IS_PRIME-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "is_prime の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "is_prime がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT24-009",
+            "CAT24-010",
+            "CAT24-011",
+            "CAT24-012",
+            "CAT48-001"
+          ],
+          "go_tests": [
+            "internal/calc/eval_number_theory_test.go::TestEvalIsPrime",
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "is_solvable_by_radicals",
+      "aliases": [
+        "is_solvable_by_radicals"
+      ],
+      "category": "3.8 Galois Theory, Solvability by Radicals & Abel-Ruffini Certificates",
+      "obligations": [
+        {
+          "id": "OBL-IS_SOLVABLE_BY_RADICALS-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "is_solvable_by_radicals の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "is_solvable_by_radicals が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/eval_galois_test.go::TestEvalGaloisGroupAndSolvability",
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains",
+            "internal/calc/verifier_governance_test.go::TestVerifierGovernance_AbelRuffiniCertificate"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "isolate_roots",
+      "aliases": [
+        "isolate_roots"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-ISOLATE_ROOTS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "isolate_roots の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "isolate_roots がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT40-004",
+            "CAT36-006",
+            "CAT64-012"
+          ],
+          "go_tests": [
+            "internal/calc/eval_sturm_test.go::TestEvalIsolateRoots",
+            "internal/calc/eval_sturm_test.go::TestEvalIsolateRootsVerification"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "isolate_roots_vas",
+      "aliases": [
+        "isolate_roots_vas"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-ISOLATE_ROOTS_VAS-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "isolate_roots_vas の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "isolate_roots_vas が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/eval_integration_issue162_test.go::TestIntegration_Issue162_REPL"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "iztrans",
+      "aliases": [
+        "iztrans"
+      ],
+      "category": "4.2 Differential Equations, Recurrences & Integral/Z Transforms",
+      "obligations": [
+        {
+          "id": "OBL-IZTRANS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "iztrans の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "iztrans がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT77-002",
+            "CAT77-007",
+            "CAT77-010",
+            "CAT77-014",
+            "CAT77-015"
+          ],
+          "go_tests": [
+            "internal/calc/eval_iztrans_test.go::TestEvalInvZTrans_BasicPoles",
+            "internal/calc/eval_iztrans_test.go::TestEvalInvZTrans_LinearityAndRepeatedPoles",
+            "internal/calc/eval_iztrans_test.go::TestEvalInvZTrans_PolynomialDivision"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "lambda",
+      "aliases": [
+        "lambda"
+      ],
+      "category": "6.1 Collection Manipulation & First-Class Lambda Expressions",
+      "obligations": [
+        {
+          "id": "OBL-LAMBDA-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "lambda の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "lambda がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT69-009",
+            "CAT69-010",
+            "CAT69-011",
+            "CAT69-012",
+            "CAT69-013"
+          ],
+          "go_tests": [
+            "internal/calc/eval_collection_test.go::TestEvalCollection_Map",
+            "internal/calc/eval_collection_test.go::TestEvalCollection_Filter",
+            "internal/calc/eval_collection_test.go::TestEvalCollection_ShadowScope"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "lambert_w",
+      "aliases": [
+        "lambert_w"
+      ],
+      "category": "4.3 Special Functions, Piecewise Algebra & Discrete Summation",
+      "obligations": [
+        {
+          "id": "OBL-LAMBERT_W-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "lambert_w の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "lambert_w がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT59-001",
+            "CAT59-002",
+            "CAT59-010"
+          ],
+          "go_tests": [
+            "internal/calc/eval_transcendental_test.go::TestEvalLambertW_SpecialValues",
+            "internal/calc/eval_transcendental_test.go::TestDifferentiateTranscendental",
+            "internal/calc/eval_transcendental_test.go::TestIntegrateGaussianAndLambert"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "laplace",
+      "aliases": [
+        "laplace"
+      ],
+      "category": "4.2 Differential Equations, Recurrences & Integral/Z Transforms",
+      "obligations": [
+        {
+          "id": "OBL-LAPLACE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "laplace の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "laplace がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT28-001",
+            "CAT28-002",
+            "CAT28-003"
+          ],
+          "go_tests": [
+            "internal/calc/eval_laplace_test.go::TestEvalLaplace_Basic"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ldlt",
+      "aliases": [
+        "ldlt"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-LDLT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ldlt の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ldlt がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT35-004"
+          ],
+          "go_tests": [
+            "internal/calc/eval_matrix_decomp_test.go::TestCholeskyAndLDLT"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "limit",
+      "aliases": [
+        "limit"
+      ],
+      "category": "4.1 Calculus, Limits, Series & Residues",
+      "obligations": [
+        {
+          "id": "OBL-LIMIT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "limit の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "limit がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT23-001",
+            "CAT23-002",
+            "CAT23-003",
+            "CAT23-004",
+            "CAT23-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_limit_test.go::TestEvalLimit_DirectSubstitution",
+            "internal/calc/eval_limit_test.go::TestEvalLimit_FactorCancellation",
+            "internal/calc/eval_limit_test.go::TestEvalLimit_LHopital"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "line_intersect",
+      "aliases": [
+        "line_intersect"
+      ],
+      "category": "5.2 Computational Geometry",
+      "obligations": [
+        {
+          "id": "OBL-LINE_INTERSECT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "line_intersect の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "line_intersect がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT14-001",
+            "CAT13-012"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestGeometryBuiltins"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "lll",
+      "aliases": [
+        "lll"
+      ],
+      "category": "3.5 Lattice Basis Reduction & Integer Relations (LLL)",
+      "obligations": [
+        {
+          "id": "OBL-LLL-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "lll の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "lll がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT51-001",
+            "CAT72-010",
+            "CAT53-004"
+          ],
+          "go_tests": [
+            "internal/calc/eval_lll_test.go::TestHandleLLL_Builtin"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ln",
+      "aliases": [
+        "ln"
+      ],
+      "category": "3.2 Trigonometric, Logarithmic & Complex Functions",
+      "obligations": [
+        {
+          "id": "OBL-LN-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ln の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ln がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT04-020",
+            "CON-LOG-001",
+            "CAT10-009",
+            "CAT21-007",
+            "CAT21-008"
+          ],
+          "go_tests": [
+            "internal/calc/approx_test.go::TestApprox_Basic",
+            "internal/calc/eval_fps_test.go::TestDenseFPS_Log_Exp_Roundtrip",
+            "internal/calc/eval_integration_test.go::TestEvalIntegration_RationalAndExp"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-LN-REAL-DOMAIN-GUARD",
+          "dimension": "input_contract",
+          "summary": "実数モードにおける自然対数 ln(-1) の定義域外エラー契約",
+          "status": "executed",
+          "spec": "ln(-1) がエラー終了コード 1 を返す",
+          "e2e_ids": [
+            "CON-LOG-001",
+            "CAT86-011"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "log",
+      "aliases": [
+        "log"
+      ],
+      "category": "3.2 Trigonometric, Logarithmic & Complex Functions",
+      "obligations": [
+        {
+          "id": "OBL-LOG-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "log の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "log がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT92-002",
+            "CAT04-017",
+            "CAT04-018",
+            "CAT04-019",
+            "CAT16-022"
+          ],
+          "go_tests": [
+            "internal/calc/approx_test.go::TestApprox_LogBaseAndOddRoots",
+            "internal/calc/errors_test.go::TestCalcError_FromEvaluation",
+            "internal/calc/eval_fps_test.go::TestDenseFPS_Log_Exp_Roundtrip"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-LOG-REAL-DOMAIN-GUARD",
+          "dimension": "input_contract",
+          "summary": "実数モードにおける常用対数 log(-1) の定義域外エラー契約",
+          "status": "executed",
+          "spec": "log(-1) がエラー終了コード 1 を返す",
+          "e2e_ids": [
+            "CAT92-002"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "lp_maximize",
+      "aliases": [
+        "lp_maximize"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-LP_MAXIMIZE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "lp_maximize の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "lp_maximize がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT76-001",
+            "CAT76-003",
+            "CAT76-004",
+            "CAT76-005",
+            "CAT76-006"
+          ],
+          "go_tests": [
+            "internal/calc/eval_lp_test.go::TestEvalLP_Maximize_Basic",
+            "internal/calc/eval_lp_test.go::TestEvalLP_Minimize_Fraction",
+            "internal/calc/eval_lp_test.go::TestEvalLP_MatrixMode"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "lp_minimize",
+      "aliases": [
+        "lp_minimize"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-LP_MINIMIZE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "lp_minimize の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "lp_minimize がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT76-002"
+          ],
+          "go_tests": [
+            "internal/calc/eval_lp_test.go::TestEvalLP_Minimize_Fraction"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "lu",
+      "aliases": [
+        "lu"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-LU-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "lu の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "lu がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT35-001"
+          ],
+          "go_tests": [
+            "internal/calc/eval_matrix_decomp_test.go::TestLUDecomposition",
+            "internal/calc/eval_verify_test.go::TestVerify_MatrixDecompositions",
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "map",
+      "aliases": [
+        "map"
+      ],
+      "category": "6.1 Collection Manipulation & First-Class Lambda Expressions",
+      "obligations": [
+        {
+          "id": "OBL-MAP-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "map の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "map がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT69-010",
+            "CAT69-012",
+            "CAT69-013",
+            "CAT69-015",
+            "CAT86-013"
+          ],
+          "go_tests": [
+            "internal/calc/eval_collection_test.go::TestEvalCollection_Map",
+            "internal/calc/eval_collection_test.go::TestEvalCollection_ShadowScope",
+            "internal/calc/eval_collection_test.go::TestEvalCollection_Composition"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "markov_stationary",
+      "aliases": [
+        "markov_stationary"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-MARKOV_STATIONARY-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "markov_stationary の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "markov_stationary がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT87-006",
+            "CAT87-012"
+          ],
+          "go_tests": [
+            "internal/calc/prob_test.go::TestMarkovStationary"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "mex",
+      "aliases": [
+        "mex"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-MEX-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "mex の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "mex がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT87-007",
+            "CAT87-016"
+          ],
+          "go_tests": [
+            "internal/calc/eval_game_test.go::TestMex"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "midpoint",
+      "aliases": [
+        "midpoint"
+      ],
+      "category": "5.2 Computational Geometry",
+      "obligations": [
+        {
+          "id": "OBL-MIDPOINT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "midpoint の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "midpoint がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT72-011"
+          ],
+          "go_tests": [
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains",
+            "internal/calc/lean_transpiler_test.go::TestGenerateLeanSource_RealAndGeometry",
+            "internal/calc/wu_test.go::TestWuGeometryPredicates"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "min_poly",
+      "aliases": [
+        "min_poly",
+        "minimal_polynomial"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-MIN_POLY-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "min_poly の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "min_poly がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT39-005",
+            "CAT64-001"
+          ],
+          "go_tests": [
+            "internal/calc/eval_verify_test.go::TestVerifyMinimalPolynomial_ReducibleOrNonMonicRejected"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "mod",
+      "aliases": [
+        "mod"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-MOD-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "mod の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "mod がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT05-013",
+            "CAT05-014",
+            "CAT24-019"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestEval_NumberTheory",
+            "internal/calc/exam_test.go::TestAdvancedCompetitionCookbook",
+            "internal/calc/projection_coverage_test.go::TestProjectionCoverage_LeanSyntaxPowMod"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "nash_zero_sum",
+      "aliases": [
+        "nash_zero_sum"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-NASH_ZERO_SUM-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "nash_zero_sum の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "nash_zero_sum がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT87-009",
+            "CAT87-017"
+          ],
+          "go_tests": [
+            "internal/calc/eval_game_test.go::TestNashZeroSum"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "nim_sum",
+      "aliases": [
+        "nim_sum"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-NIM_SUM-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "nim_sum の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "nim_sum がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT87-008"
+          ],
+          "go_tests": [
+            "internal/calc/eval_game_test.go::TestNimSum"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "norm",
+      "aliases": [
+        "norm"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-NORM-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "norm の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "norm がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT12-011"
+          ],
+          "go_tests": [
+            "internal/calc/cyclotomic8_test.go::TestCyclotomic8_Conj",
+            "internal/calc/eval_test.go::TestVectorCalculus",
+            "internal/calc/padic/padic_test.go::TestValuationAndNorm"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "oct",
+      "aliases": [
+        "oct"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-OCT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "oct の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "oct がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT63-010"
+          ],
+          "go_tests": [
+            "internal/calc/eval_number_theory_test.go::TestBaseConversion"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "padic_expand",
+      "aliases": [
+        "padic_expand"
+      ],
+      "category": "3.6 p-adic Arithmetic, Local Algebra & Hensel Lifting",
+      "obligations": [
+        {
+          "id": "OBL-PADIC_EXPAND-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "padic_expand の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "padic_expand がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT52-005",
+            "CAT52-010",
+            "CAT89-001",
+            "CAT89-002",
+            "CAT89-003"
+          ],
+          "go_tests": [
+            "internal/calc/closed_domain_test.go::TestPadicClosedDomainArithmetic",
+            "internal/calc/closed_domain_test.go::TestIssue163SubIssueRegressions",
+            "internal/calc/eval_padic_test.go::TestEvalPadicExpand"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "padic_norm",
+      "aliases": [
+        "padic_norm"
+      ],
+      "category": "3.6 p-adic Arithmetic, Local Algebra & Hensel Lifting",
+      "obligations": [
+        {
+          "id": "OBL-PADIC_NORM-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "padic_norm の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "padic_norm がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT52-003",
+            "CAT52-004",
+            "CAT53-006"
+          ],
+          "go_tests": [
+            "internal/calc/closed_domain_test.go::TestIssue163SubIssueRegressions",
+            "internal/calc/eval_padic_test.go::TestEvalPadicNorm"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "padic_val",
+      "aliases": [
+        "padic_val"
+      ],
+      "category": "3.6 p-adic Arithmetic, Local Algebra & Hensel Lifting",
+      "obligations": [
+        {
+          "id": "OBL-PADIC_VAL-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "padic_val の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "padic_val がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT52-001",
+            "CAT52-002",
+            "CAT52-008",
+            "CAT52-009",
+            "CAT53-005"
+          ],
+          "go_tests": [
+            "internal/calc/closed_domain_test.go::TestIssue163SubIssueRegressions",
+            "internal/calc/eval_padic_test.go::TestEvalPadicVal"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "parallel",
+      "aliases": [
+        "parallel"
+      ],
+      "category": "5.2 Computational Geometry",
+      "obligations": [
+        {
+          "id": "OBL-PARALLEL-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "parallel の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "parallel が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains",
+            "internal/calc/lean_transpiler_test.go::TestGenerateLeanSource_RealAndGeometry",
+            "internal/calc/wu_test.go::TestWuGeometryPredicates"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "partitions",
+      "aliases": [
+        "partitions"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-PARTITIONS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "partitions の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "partitions がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-005",
+            "CAT88-016",
+            "CAT88-020"
+          ],
+          "go_tests": [
+            "internal/calc/eval_fps_test.go::TestCombinatorics",
+            "internal/calc/fuzz_sympy_client_test.go::TestSymPyClient_Combinatorics_Differential"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "pell_solve",
+      "aliases": [
+        "pell_solve",
+        "solve_pell",
+        "pell"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-PELL_SOLVE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "pell_solve の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "pell_solve がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT61-001",
+            "CAT61-002",
+            "CAT61-003",
+            "CAT61-007",
+            "CAT61-009"
+          ],
+          "go_tests": [
+            "internal/calc/cas_certificates_test.go::TestPellVerificationAndLean",
+            "internal/calc/cas_certificates_test.go::TestExplainTraceCAS",
+            "internal/calc/eval_diophantine_test.go::TestEvalPellSolveAndDiophantineCAS"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "perm",
+      "aliases": [
+        "perm",
+        "comb"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-PERM-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "perm の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "perm がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT05-015",
+            "CAT05-016",
+            "CAT05-017",
+            "CAT05-018",
+            "CAT05-019"
+          ],
+          "go_tests": [
+            "internal/calc/eval_gosper_test.go::TestBuiltinGosperAndWZ",
+            "internal/calc/eval_test.go::TestEval_PermComb",
+            "internal/calc/exam_test.go::TestHighSchoolCookbook"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "perpendicular",
+      "aliases": [
+        "perpendicular"
+      ],
+      "category": "5.2 Computational Geometry",
+      "obligations": [
+        {
+          "id": "OBL-PERPENDICULAR-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "perpendicular の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "perpendicular が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/wu_test.go::TestWuGeometryPredicates"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "piecewise",
+      "aliases": [
+        "piecewise"
+      ],
+      "category": "4.3 Special Functions, Piecewise Algebra & Discrete Summation",
+      "obligations": [
+        {
+          "id": "OBL-PIECEWISE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "piecewise の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "piecewise がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT91-014",
+            "CAT91-015",
+            "CAT58-001",
+            "CAT58-002",
+            "CAT58-003"
+          ],
+          "go_tests": [
+            "internal/calc/eval_piecewise_test.go::TestPiecewiseNode_Basics",
+            "internal/calc/eval_piecewise_test.go::TestPiecewise_Normalize",
+            "internal/calc/eval_piecewise_test.go::TestPiecewise_AlgebraFold"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-PIECEWISE-TYPESET-EXPORT",
+          "dimension": "output_contract",
+          "summary": "piecewise の LaTeX / Typst cases 環境エクスポート（bug-10）",
+          "status": "executed",
+          "spec": "--latex で \\begin{cases}、--typst で cases( が出力される",
+          "e2e_ids": [
+            "CAT91-014",
+            "CAT91-015"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "pinv",
+      "aliases": [
+        "pinv"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-PINV-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "pinv の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "pinv がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT35-005",
+            "CAT35-006"
+          ],
+          "go_tests": [
+            "internal/calc/eval_matrix_decomp_test.go::TestPinvDecomposition"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "plot",
+      "aliases": [
+        "plot"
+      ],
+      "category": "6.5 Self-Verifying Certificates, Formal Proofs & Visualization",
+      "obligations": [
+        {
+          "id": "OBL-PLOT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "plot の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "plot がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT16-001",
+            "CAT16-002",
+            "CAT16-003",
+            "CAT16-004",
+            "CAT16-027"
+          ],
+          "go_tests": [
+            "internal/calc/plot_test.go::TestPlot_Parabola",
+            "internal/calc/plot_test.go::TestPlot_RationalAsymptote",
+            "internal/calc/plot_test.go::TestPlot_ExplicitYDomain"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "plot3d",
+      "aliases": [
+        "plot3d"
+      ],
+      "category": "6.5 Self-Verifying Certificates, Formal Proofs & Visualization",
+      "obligations": [
+        {
+          "id": "OBL-PLOT3D-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "plot3d の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "plot3d がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT16-008",
+            "CAT16-009",
+            "CAT16-010",
+            "CAT16-011",
+            "CAT16-013"
+          ],
+          "go_tests": [
+            "internal/calc/plot3d_test.go::TestPlot3D_Deductive_SurfaceAndParametricCurve",
+            "internal/calc/plot3d_test.go::TestPlot3D_Contradiction_HiddenLineRemovalAndSingularity",
+            "internal/calc/plot3d_test.go::TestPlot3D_Contrapositive_InvalidInputs"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "plot3d_svg",
+      "aliases": [
+        "plot3d_svg"
+      ],
+      "category": "6.5 Self-Verifying Certificates, Formal Proofs & Visualization",
+      "obligations": [
+        {
+          "id": "OBL-PLOT3D_SVG-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "plot3d_svg の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "plot3d_svg がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT16-012"
+          ],
+          "go_tests": [
+            "internal/calc/plot3d_test.go::TestPlot3D_Contrapositive_InvalidInputs",
+            "internal/calc/plot3d_test.go::TestPlot3D_Metamorphic_DeterminismAndSVGExport",
+            "internal/calc/plot3d_test.go::TestPlot3D_ValidationHardening"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "plot_svg",
+      "aliases": [
+        "plot_svg"
+      ],
+      "category": "6.5 Self-Verifying Certificates, Formal Proofs & Visualization",
+      "obligations": [
+        {
+          "id": "OBL-PLOT_SVG-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "plot_svg の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "plot_svg がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT16-005",
+            "CAT16-006",
+            "CAT16-007"
+          ],
+          "go_tests": [
+            "internal/calc/plot_vector_test.go::TestPlotSVG_BuiltinAndFileExport"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "polar",
+      "aliases": [
+        "polar"
+      ],
+      "category": "3.2 Trigonometric, Logarithmic & Complex Functions",
+      "obligations": [
+        {
+          "id": "OBL-POLAR-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "polar の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "polar がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT04-007"
+          ],
+          "go_tests": [
+            "internal/calc/complex_polar_test.go::TestPolar",
+            "internal/calc/exam_test.go::TestHighSchoolCookbook"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "polar_exp",
+      "aliases": [
+        "polar_exp"
+      ],
+      "category": "3.2 Trigonometric, Logarithmic & Complex Functions",
+      "obligations": [
+        {
+          "id": "OBL-POLAR_EXP-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "polar_exp の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "polar_exp がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT04-008"
+          ],
+          "go_tests": [
+            "internal/calc/complex_polar_test.go::TestPolarExp"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "poly_gcd",
+      "aliases": [
+        "poly_gcd"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-POLY_GCD-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "poly_gcd の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "poly_gcd がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT31-001",
+            "CAT31-002",
+            "CAT31-003",
+            "CAT31-004",
+            "CAT31-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_poly_gcd_test.go::TestEvalPolyGCD"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "poly_lcm",
+      "aliases": [
+        "poly_lcm"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-POLY_LCM-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "poly_lcm の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "poly_lcm がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT31-006",
+            "CAT31-007"
+          ],
+          "go_tests": [
+            "internal/calc/eval_poly_gcd_test.go::TestEvalPolyLCM"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "primary_decomposition",
+      "aliases": [
+        "primary_decomposition"
+      ],
+      "category": "3.9 Multivariate Polynomial Ideals & Primary Decomposition (GTZ)",
+      "obligations": [
+        {
+          "id": "OBL-PRIMARY_DECOMPOSITION-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "primary_decomposition の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "primary_decomposition がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT65-006",
+            "CAT65-007",
+            "CAT65-008",
+            "CAT65-009",
+            "CAT65-010"
+          ],
+          "go_tests": [
+            "internal/calc/eval_ideal_test.go::TestEvalString_IdealCommands",
+            "internal/calc/eval_ideal_test.go::TestPrimaryDecomposition_VerifyCertificate_And_Explain_And_Lean"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "product",
+      "aliases": [
+        "product"
+      ],
+      "category": "6.2 CAS Iteration Control",
+      "obligations": [
+        {
+          "id": "OBL-PRODUCT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "product の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "product がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT67-004"
+          ],
+          "go_tests": [
+            "internal/calc/eval_iteration_test.go::TestEvalIteration_Product_Basic",
+            "internal/calc/eval_iteration_test.go::TestEvalIteration_Product_ShortCircuit",
+            "internal/calc/eval_iteration_test.go::TestEvalIteration_Product_BinaryTreeNTT"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "puiseux",
+      "aliases": [
+        "puiseux"
+      ],
+      "category": "3.7 Local Algebraic Series & Singularities (Puiseux Series)",
+      "obligations": [
+        {
+          "id": "OBL-PUISEUX-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "puiseux の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "puiseux がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT54-001",
+            "CAT54-002",
+            "CAT54-003",
+            "CAT54-004",
+            "CAT54-005"
+          ],
+          "go_tests": [
+            "internal/calc/closed_domain_test.go::TestPuiseuxClosedDomainArithmetic",
+            "internal/calc/eval_puiseux_test.go::TestEvalPuiseux_Cusp",
+            "internal/calc/eval_puiseux_test.go::TestEvalPuiseux_Node"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "qe",
+      "aliases": [
+        "qe"
+      ],
+      "category": "3.4 Real Algebraic Geometry, Mathematical Logic & Quantifier Elimination",
+      "obligations": [
+        {
+          "id": "OBL-QE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "qe の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "qe がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT91-004",
+            "CAT91-005",
+            "CAT91-006",
+            "CAT91-007",
+            "CAT91-008"
+          ],
+          "go_tests": [
+            "internal/calc/cad_qe_sturm_test.go::TestCAD_QE_CubicRealRoots",
+            "internal/calc/eval_qe_test.go::TestQEClosedSentences",
+            "internal/calc/eval_qe_test.go::TestQEParametric"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-QE-QUARTIC-BOUNDARY",
+          "dimension": "algorithm_boundary",
+          "summary": "パラメータ付き4次全称QEの境界分離と厳密/非厳密不等号区別（bug-03）",
+          "status": "executed",
+          "spec": "qe(forall(x, x^4 + a*x^2 + 1 > 0)) == a > -2 かつ a = -21/10, -2, -19/10 の3態境界を正しく判定する",
+          "e2e_ids": [
+            "CAT91-004",
+            "CAT91-005",
+            "CAT91-006",
+            "CAT91-007",
+            "CAT91-008"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "qr",
+      "aliases": [
+        "qr"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-QR-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "qr の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "qr がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT35-002",
+            "CAT35-008"
+          ],
+          "go_tests": [
+            "internal/calc/eval_matrix_decomp_test.go::TestQRDecomposition",
+            "internal/calc/eval_verify_test.go::TestVerify_MatrixDecompositions",
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "quantum_equiv",
+      "aliases": [
+        "quantum_equiv"
+      ],
+      "category": "5.4 Clifford Geometric Algebra & Binary Cyclotomic Quantum Circuit Verification",
+      "obligations": [
+        {
+          "id": "OBL-QUANTUM_EQUIV-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "quantum_equiv の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "quantum_equiv が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/handlers_clifford_quantum_test.go::TestHandlers_Quantum",
+            "cmd/ihd/main_test.go::TestCLI_QuantumCircuitEquivalence",
+            "cmd/ihd/main_test.go::TestCLI_Clifford_Quantum_Adversarial"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "quantum_eval",
+      "aliases": [
+        "quantum_eval"
+      ],
+      "category": "5.4 Clifford Geometric Algebra & Binary Cyclotomic Quantum Circuit Verification",
+      "obligations": [
+        {
+          "id": "OBL-QUANTUM_EVAL-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "quantum_eval の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "quantum_eval が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/handlers_clifford_quantum_test.go::TestHandlers_Quantum",
+            "cmd/ihd/main_test.go::TestCLI_QuantumCircuitEquivalence",
+            "cmd/ihd/main_test.go::TestCLI_Clifford_Quantum_Adversarial"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "rand",
+      "aliases": [
+        "rand"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-RAND-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "rand の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "rand がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT05-021"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestEval_Rand",
+            "internal/calc/ntt_test.go::TestNTTMultiply_LargeRandom",
+            "internal/calc/ntt_test.go::TestNTTMultiply_Huge50000Bits"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "range",
+      "aliases": [
+        "range"
+      ],
+      "category": "6.1 Collection Manipulation & First-Class Lambda Expressions",
+      "obligations": [
+        {
+          "id": "OBL-RANGE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "range の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "range がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT69-006",
+            "CAT69-007",
+            "CAT69-008",
+            "CAT69-012",
+            "CAT69-014"
+          ],
+          "go_tests": [
+            "internal/calc/eval_collection_test.go::TestEvalCollection_Range",
+            "internal/calc/eval_collection_test.go::TestEvalCollection_Range_Errors",
+            "internal/calc/eval_collection_test.go::TestEvalCollection_Map"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "rank",
+      "aliases": [
+        "rank"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-RANK-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "rank の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "rank がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT92-003",
+            "CAT92-004",
+            "CAT18-003"
+          ],
+          "go_tests": [
+            "internal/calc/issue205_1_regression_test.go::TestIssue205_HiddenZeroPivotTrigIdentity",
+            "internal/calc/linear_solver_test.go::TestLinear_Rank"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-RANK-HIDDEN-ZERO-PIVOT",
+          "dimension": "algorithm_boundary",
+          "summary": "特殊角・三角恒等式の隠れゼロピボットで rank を過大評価しない",
+          "status": "executed",
+          "spec": "rank([[sin(x)^2 + cos(x)^2 - 1, 1], [0, 1]]) == 1",
+          "e2e_ids": [
+            "CAT92-003",
+            "CAT92-004"
+          ],
+          "go_tests": [
+            "internal/calc/issue205_1_regression_test.go::TestIssue205_HiddenZeroPivotTrigIdentity"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "rect",
+      "aliases": [
+        "rect"
+      ],
+      "category": "3.2 Trigonometric, Logarithmic & Complex Functions",
+      "obligations": [
+        {
+          "id": "OBL-RECT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "rect の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "rect がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT04-009",
+            "CAT04-010"
+          ],
+          "go_tests": [
+            "internal/calc/complex_polar_test.go::TestRect"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "replace",
+      "aliases": [
+        "replace"
+      ],
+      "category": "6.4 Algebraic Pattern Matching & Term Rewriting System (TRS)",
+      "obligations": [
+        {
+          "id": "OBL-REPLACE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "replace の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "replace がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT83-001",
+            "CAT83-004"
+          ],
+          "go_tests": [
+            "internal/calc/eval_rewrite_test.go::TestReplace_Basic",
+            "internal/calc/eval_rewrite_test.go::TestReplace_ACPartialAdd",
+            "internal/calc/eval_rewrite_test.go::TestRewrite_ProvenanceTrace"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "residue",
+      "aliases": [
+        "residue"
+      ],
+      "category": "4.1 Calculus, Limits, Series & Residues",
+      "obligations": [
+        {
+          "id": "OBL-RESIDUE-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "residue の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "residue が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/eval_residue_test.go::TestEvalResidue",
+            "internal/calc/eval_residue_test.go::TestEvalResidueComplex"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "resultant",
+      "aliases": [
+        "resultant"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-RESULTANT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "resultant の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "resultant がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT32-001",
+            "CAT32-002",
+            "CAT32-003",
+            "CAT32-004",
+            "CAT32-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_modular_det_test.go::TestDet_IntegrationAndResultant",
+            "internal/calc/eval_resultant_test.go::TestEvalResultant",
+            "internal/calc/eval_resultant_test.go::TestEvalResultantErrors"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "rewrite",
+      "aliases": [
+        "rewrite"
+      ],
+      "category": "6.4 Algebraic Pattern Matching & Term Rewriting System (TRS)",
+      "obligations": [
+        {
+          "id": "OBL-REWRITE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "rewrite の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "rewrite がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT83-002",
+            "CAT83-003"
+          ],
+          "go_tests": [
+            "internal/calc/eval_rewrite_test.go::TestRewrite_FixedPoint",
+            "internal/calc/eval_rewrite_test.go::TestRewrite_MultipleRulesList",
+            "internal/calc/eval_rewrite_test.go::TestRewrite_CycleDetection"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "risch_integrate",
+      "aliases": [
+        "risch_integrate"
+      ],
+      "category": "4.1 Calculus, Limits, Series & Residues",
+      "obligations": [
+        {
+          "id": "OBL-RISCH_INTEGRATE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "risch_integrate の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "risch_integrate がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT21-010",
+            "CAT42-001",
+            "CAT42-002",
+            "CAT42-003",
+            "CAT42-004"
+          ],
+          "go_tests": [
+            "internal/calc/eval_risch_test.go::TestRischIntegrate_LogBaseConsistency"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "root_count",
+      "aliases": [
+        "root_count"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-ROOT_COUNT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "root_count の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "root_count がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT36-002",
+            "CAT36-003",
+            "CAT36-004",
+            "CAT36-005",
+            "CAT36-007"
+          ],
+          "go_tests": [
+            "internal/calc/eval_sturm_test.go::TestEvalRootCount"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "rref",
+      "aliases": [
+        "rref"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-RREF-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "rref の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "rref がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT18-001",
+            "CAT18-002"
+          ],
+          "go_tests": [
+            "internal/calc/linear_solver_test.go::TestLinear_RREF"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "rs_decode",
+      "aliases": [
+        "rs_decode"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-RS_DECODE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "rs_decode の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "rs_decode がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-012",
+            "CAT88-017"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "rs_encode",
+      "aliases": [
+        "rs_encode"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-RS_ENCODE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "rs_encode の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "rs_encode がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-011"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "rsolve",
+      "aliases": [
+        "rsolve"
+      ],
+      "category": "4.2 Differential Equations, Recurrences & Integral/Z Transforms",
+      "obligations": [
+        {
+          "id": "OBL-RSOLVE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "rsolve の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "rsolve がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT46-001",
+            "CAT46-002",
+            "CAT46-003",
+            "CAT46-004",
+            "CAT77-003"
+          ],
+          "go_tests": [
+            "internal/calc/eval_rsolve_test.go::TestRSolve_FirstOrder_Geometric",
+            "internal/calc/eval_rsolve_test.go::TestRSolve_FirstOrder_Hanoi",
+            "internal/calc/eval_rsolve_test.go::TestRSolve_FirstOrder_Polynomial"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "rule",
+      "aliases": [
+        "rule"
+      ],
+      "category": "6.4 Algebraic Pattern Matching & Term Rewriting System (TRS)",
+      "obligations": [
+        {
+          "id": "OBL-RULE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "rule の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "rule がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT83-001",
+            "CAT83-002",
+            "CAT83-003",
+            "CAT83-004",
+            "CAT83-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_rewrite_test.go::TestReplace_Basic",
+            "internal/calc/eval_rewrite_test.go::TestReplace_ACPartialAdd",
+            "internal/calc/eval_rewrite_test.go::TestRewrite_FixedPoint"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "sin",
+      "aliases": [
+        "sin",
+        "cos",
+        "tan"
+      ],
+      "category": "3.2 Trigonometric, Logarithmic & Complex Functions",
+      "obligations": [
+        {
+          "id": "OBL-SIN-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "sin の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "sin がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT92-003",
+            "CAT92-004",
+            "CAT92-005",
+            "CAT92-006",
+            "CAT04-011"
+          ],
+          "go_tests": [
+            "internal/calc/approx_test.go::TestApprox_Basic",
+            "internal/calc/assumption_test.go::TestAssumption_EvalIntegration",
+            "internal/calc/ast/ast_test.go::TestAST_WalkAndInspect_ManualTree"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "snf",
+      "aliases": [
+        "snf"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-SNF-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "snf の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "snf がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT60-002",
+            "CAT60-008",
+            "CAT60-010",
+            "CAT60-012"
+          ],
+          "go_tests": [
+            "internal/calc/eval_matrix_integer_test.go::TestRectangularAndDegenerateMatrices",
+            "internal/calc/eval_verify_test.go::TestVerify_SNF_and_HNF",
+            "internal/calc/eval_verify_test.go::TestVerifySNF_ForgedResultMatricesRejected"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "snf_transform",
+      "aliases": [
+        "snf_transform"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-SNF_TRANSFORM-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "snf_transform の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "snf_transform がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT60-007"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "solve",
+      "aliases": [
+        "solve"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-SOLVE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "solve の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "solve がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT10-011",
+            "CAT10-012",
+            "CAT10-013",
+            "CAT10-014",
+            "CAT10-015"
+          ],
+          "go_tests": [
+            "internal/calc/cas_certificates_test.go::TestPolynomialRootVerificationAndLean",
+            "internal/calc/eval_cad_test.go::TestCad_Solve_BuiltinIntegration",
+            "internal/calc/eval_piecewise_test.go::TestPiecewise_Solve"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "solve_diophantine",
+      "aliases": [
+        "solve_diophantine"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-SOLVE_DIOPHANTINE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "solve_diophantine の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "solve_diophantine がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT61-004",
+            "CAT61-005",
+            "CAT61-006",
+            "CAT61-008",
+            "CAT61-010"
+          ],
+          "go_tests": [
+            "internal/calc/eval_diophantine_test.go::TestEvalPellSolveAndDiophantineCAS",
+            "internal/calc/flag_matrix_test.go::TestFlagMatrix_30Domains",
+            "internal/calc/metamorphic_property_test.go::TestMetamorphic_MR5_DiophantinePellInvariants"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "solve_linear",
+      "aliases": [
+        "solve_linear",
+        "linsolve"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-SOLVE_LINEAR-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "solve_linear の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "solve_linear がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT18-004",
+            "CAT18-005",
+            "CAT18-006",
+            "CAT72-007"
+          ],
+          "go_tests": [
+            "internal/calc/cas_certificates_test.go::TestLinearSolveVerificationAndLean",
+            "internal/calc/linear_solver_test.go::TestLinear_SolveLinear_Unique",
+            "internal/calc/linear_solver_test.go::TestLinear_SolveLinear_Inconsistent"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "sos_decompose",
+      "aliases": [
+        "sos_decompose"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-SOS_DECOMPOSE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "sos_decompose の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "sos_decompose がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT90-001",
+            "CAT90-002",
+            "CAT90-003",
+            "CAT90-004",
+            "CAT90-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_sos_test.go::TestEvalSOSDecompose_Builtin",
+            "internal/calc/eval_sos_test.go::TestVerifyAndLeanSOSDecompose"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "spanning_trees",
+      "aliases": [
+        "spanning_trees"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-SPANNING_TREES-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "spanning_trees の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "spanning_trees がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT87-001",
+            "CAT87-002",
+            "CAT87-013",
+            "CAT87-014"
+          ],
+          "go_tests": [
+            "internal/calc/eval_graph_test.go::TestSpanningTrees"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "sqrt",
+      "aliases": [
+        "sqrt"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-SQRT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "sqrt の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "sqrt がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT92-001",
+            "CAT92-007",
+            "CAT03-001",
+            "CAT03-002",
+            "CAT03-003"
+          ],
+          "go_tests": [
+            "internal/calc/approx_test.go::TestApprox_Basic",
+            "internal/calc/approx_test.go::TestApproxWithDigits_HighPrecision",
+            "internal/calc/approx_test.go::TestApprox_CollectionsAndMatrix"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-SQRT-BRANCH-CUT-AND-PRINCIPAL",
+          "dimension": "algorithm_boundary",
+          "summary": "負数積符号反転・Wester K8/K9/K10 分枝切断・sqrt(x^2)=abs(x) 保証",
+          "status": "executed",
+          "spec": "Wester K8/K9/K10、sqrt(-2)*sqrt(-3)==-sqrt(6)、sqrt(x^2)-abs(x)==0 を満たす",
+          "e2e_ids": [
+            "DED-BRC-001",
+            "CON-BRC-001",
+            "DED-BRC-002",
+            "CAT86-005",
+            "CAT92-001",
+            "CAT92-007"
+          ],
+          "go_tests": [
+            "internal/calc/issue205_1_regression_test.go::TestIssue205_ComplexSqrtPrincipalValue"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "stddev",
+      "aliases": [
+        "stddev"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-STDDEV-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "stddev の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "stddev が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/prob_test.go::TestStdDev",
+            "cmd/ihd/integration_test.go::TestIntegration_SpecificationExamples"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "stirling1",
+      "aliases": [
+        "stirling1"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-STIRLING1-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "stirling1 の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "stirling1 がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-008"
+          ],
+          "go_tests": [
+            "internal/calc/eval_fps_test.go::TestCombinatorics"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "stirling2",
+      "aliases": [
+        "stirling2"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-STIRLING2-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "stirling2 の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "stirling2 がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT88-009"
+          ],
+          "go_tests": [
+            "internal/calc/eval_fps_test.go::TestCombinatorics"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "sturm",
+      "aliases": [
+        "sturm"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-STURM-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "sturm の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "sturm がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT36-001"
+          ],
+          "go_tests": [
+            "internal/calc/eval_sturm_test.go::TestEvalSturm"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "sum",
+      "aliases": [
+        "sum"
+      ],
+      "category": "4.3 Special Functions, Piecewise Algebra & Discrete Summation",
+      "obligations": [
+        {
+          "id": "OBL-SUM-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "sum の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "sum がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT12-004",
+            "CAT12-005",
+            "CAT12-006",
+            "CAT12-007",
+            "CAT12-008"
+          ],
+          "go_tests": [
+            "internal/calc/eval_iteration_test.go::TestEvalIteration_Table_PureExpressionCheck",
+            "internal/calc/eval_test.go::TestSum",
+            "internal/calc/exam_test.go::TestHighSchoolCookbook"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "table",
+      "aliases": [
+        "table"
+      ],
+      "category": "6.2 CAS Iteration Control",
+      "obligations": [
+        {
+          "id": "OBL-TABLE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "table の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "table がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT82-002",
+            "CAT67-001",
+            "CAT67-002",
+            "CAT67-003",
+            "CAT67-006"
+          ],
+          "go_tests": [
+            "internal/calc/eval_iteration_test.go::TestEvalIteration_Table_Basic",
+            "internal/calc/eval_iteration_test.go::TestEvalIteration_Table_RationalEps",
+            "internal/calc/eval_iteration_test.go::TestEvalIteration_Table_ZeroStepError"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "taylor",
+      "aliases": [
+        "taylor"
+      ],
+      "category": "4.1 Calculus, Limits, Series & Residues",
+      "obligations": [
+        {
+          "id": "OBL-TAYLOR-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "taylor の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "taylor がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT12-001",
+            "CAT12-002",
+            "CAT12-003",
+            "CAT13-009"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestTaylor",
+            "internal/calc/exam_test.go::TestHighSchoolCookbook"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "to_alg",
+      "aliases": [
+        "to_alg"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-TO_ALG-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "to_alg の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "to_alg がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT39-001",
+            "CAT39-002",
+            "CAT39-003",
+            "CAT39-004",
+            "CAT39-006"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "to_base",
+      "aliases": [
+        "to_base"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-TO_BASE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "to_base の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "to_base がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT63-004",
+            "CAT63-005",
+            "CAT63-011"
+          ],
+          "go_tests": [
+            "internal/calc/eval_number_theory_test.go::TestBaseConversion"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "to_poly",
+      "aliases": [
+        "to_poly"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-TO_POLY-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "to_poly の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "to_poly がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT38-001",
+            "CAT38-002",
+            "CAT38-003",
+            "CAT38-004",
+            "CAT38-005"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestEvalToPoly"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "to_primitive_element",
+      "aliases": [
+        "to_primitive_element",
+        "primitive_element"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-TO_PRIMITIVE_ELEMENT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "to_primitive_element の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "to_primitive_element がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT62-001",
+            "CAT62-002",
+            "CAT62-003"
+          ],
+          "go_tests": [
+            "internal/calc/eval_primitive_element_test.go::TestEvalToPrimitiveElement_CLI"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "together",
+      "aliases": [
+        "together"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-TOGETHER-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "together の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "together がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT26-003",
+            "CAT26-004",
+            "CAT26-005",
+            "CAT26-009"
+          ],
+          "go_tests": [
+            "internal/calc/eval_rational_func_test.go::TestEvalTogether_Simple",
+            "internal/calc/eval_rational_func_test.go::TestEvalTogether_Subtraction",
+            "internal/calc/fuzz_differential_test.go::TestDifferentialOracle_RegressionLedger"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "totient",
+      "aliases": [
+        "totient"
+      ],
+      "category": "3.1 Basic Algebra, Polynomials & Radix Conversion",
+      "obligations": [
+        {
+          "id": "OBL-TOTIENT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "totient の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "totient がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT24-007",
+            "CAT24-008"
+          ],
+          "go_tests": [
+            "internal/calc/eval_number_theory_test.go::TestEvalTotient"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "trace",
+      "aliases": [
+        "trace",
+        "tr"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-TRACE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "trace の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "trace がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT30-001",
+            "CAT30-002",
+            "CAT72-006"
+          ],
+          "go_tests": [
+            "internal/calc/eval_eigen_test.go::TestEvalTrace"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "transpose",
+      "aliases": [
+        "transpose"
+      ],
+      "category": "5.1 Linear Algebra & 3D Vector Calculus",
+      "obligations": [
+        {
+          "id": "OBL-TRANSPOSE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "transpose の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "transpose がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT11-011"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestEval_Matrix",
+            "internal/calc/metamorphic_property_test.go::TestMetamorphic_MR3_LinearAlgebraInvariants",
+            "cmd/ihd/integration_test.go::TestIntegration_SpecificationExamples"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "triangle_area",
+      "aliases": [
+        "triangle_area"
+      ],
+      "category": "5.2 Computational Geometry",
+      "obligations": [
+        {
+          "id": "OBL-TRIANGLE_AREA-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "triangle_area の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "triangle_area がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT14-004"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestGeometryBuiltins"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "triangle_centers",
+      "aliases": [
+        "triangle_centers"
+      ],
+      "category": "5.2 Computational Geometry",
+      "obligations": [
+        {
+          "id": "OBL-TRIANGLE_CENTERS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "triangle_centers の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "triangle_centers がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT14-005",
+            "CAT13-014"
+          ],
+          "go_tests": [
+            "internal/calc/eval_test.go::TestGeometryBuiltins",
+            "internal/calc/exam_test.go::TestAdvancedCompetitionCookbook"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "trig_expand",
+      "aliases": [
+        "trig_expand"
+      ],
+      "category": "3.2 Trigonometric, Logarithmic & Complex Functions",
+      "obligations": [
+        {
+          "id": "OBL-TRIG_EXPAND-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "trig_expand の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "trig_expand がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT22-001",
+            "CAT22-002",
+            "CAT22-003"
+          ],
+          "go_tests": [
+            "internal/calc/eval_trig_algebra_test.go::TestTrigExpand"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "trig_reduce",
+      "aliases": [
+        "trig_reduce"
+      ],
+      "category": "3.2 Trigonometric, Logarithmic & Complex Functions",
+      "obligations": [
+        {
+          "id": "OBL-TRIG_REDUCE-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "trig_reduce の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "trig_reduce がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT22-004",
+            "CAT22-005",
+            "CAT22-006",
+            "CAT22-007"
+          ],
+          "go_tests": [
+            "internal/calc/eval_trig_algebra_test.go::TestTrigReduce"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "unassume",
+      "aliases": [
+        "unassume"
+      ],
+      "category": "3.3 Symbolic Assumptions System",
+      "obligations": [
+        {
+          "id": "OBL-UNASSUME-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "unassume の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "unassume がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT20-005",
+            "CAT86-013"
+          ],
+          "go_tests": [
+            "internal/calc/assumption_test.go::TestAssumption_DeductionAndConsistency",
+            "internal/calc/assumption_test.go::TestAssumption_EvalIntegration"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "unit",
+      "aliases": [
+        "unit",
+        "u"
+      ],
+      "category": "6.3 Physical Units & Dimensional Analysis",
+      "obligations": [
+        {
+          "id": "OBL-UNIT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "unit の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "unit がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT78-002",
+            "CAT78-026"
+          ],
+          "go_tests": [
+            "internal/calc/eval_ztrans_test.go::TestEvalZTrans_BasicSignals"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "variance",
+      "aliases": [
+        "variance"
+      ],
+      "category": "5.3 Exact Discrete Probability, Statistics & Combinatorics",
+      "obligations": [
+        {
+          "id": "OBL-VARIANCE-UNIT",
+          "dimension": "mathematical_guarantee",
+          "summary": "variance の Go 単体テストによる数学的保証（E2E CSV 未登録バックログ）",
+          "status": "implemented",
+          "spec": "variance が Go 単体テストで仕様通りに評価される",
+          "e2e_ids": [],
+          "go_tests": [
+            "internal/calc/prob_test.go::TestVariance",
+            "cmd/ihd/integration_test.go::TestIntegration_SpecificationExamples"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "verify",
+      "aliases": [
+        "verify"
+      ],
+      "category": "6.5 Self-Verifying Certificates, Formal Proofs & Visualization",
+      "obligations": [
+        {
+          "id": "OBL-VERIFY-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "verify の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "verify がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "DED-VER-001",
+            "CAT43-001",
+            "CAT43-002",
+            "CAT43-003"
+          ],
+          "go_tests": [
+            "internal/calc/eval_rsolve_test.go::TestRSolve_Verification",
+            "internal/calc/eval_transcendental_test.go::TestVerifyTranscendental",
+            "internal/calc/eval_verify_test.go::TestVerify_BuiltinFunction"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "wz_cert",
+      "aliases": [
+        "wz_cert"
+      ],
+      "category": "4.3 Special Functions, Piecewise Algebra & Discrete Summation",
+      "obligations": [
+        {
+          "id": "OBL-WZ_CERT-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "wz_cert の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "wz_cert がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT41-003"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "zeta",
+      "aliases": [
+        "zeta"
+      ],
+      "category": "4.3 Special Functions, Piecewise Algebra & Discrete Summation",
+      "obligations": [
+        {
+          "id": "OBL-ZETA-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "zeta の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "zeta がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT37-006",
+            "CAT37-008"
+          ],
+          "go_tests": [
+            "internal/calc/eval_special_funcs_test.go::TestEvalSpecialFuncs"
+          ],
+          "mutation_evidence": null
+        }
+      ]
+    },
+    {
+      "feature_id": "ztrans",
+      "aliases": [
+        "ztrans"
+      ],
+      "category": "4.2 Differential Equations, Recurrences & Integral/Z Transforms",
+      "obligations": [
+        {
+          "id": "OBL-ZTRANS-CORE",
+          "dimension": "mathematical_guarantee",
+          "summary": "ztrans の公開仕様に基づく基本評価・数学的保証",
+          "status": "executed",
+          "spec": "ztrans がリファレンス仕様通りに入力を評価し期待出力・終了コードを返す",
+          "e2e_ids": [
+            "CAT91-003",
+            "CAT77-001",
+            "CAT77-012",
+            "CAT78-002",
+            "CAT78-007"
+          ],
+          "go_tests": [
+            "internal/calc/eval_ztrans_test.go::TestEvalZTrans_BasicSignals",
+            "internal/calc/eval_ztrans_test.go::TestEvalZTrans_LinearityAndScaling",
+            "internal/calc/eval_ztrans_test.go::TestEvalZTrans_Trigonometric"
+          ],
+          "mutation_evidence": null
+        },
+        {
+          "id": "OBL-ZTRANS-OUTPUT-REPARSE",
+          "dimension": "output_contract",
+          "summary": "Z変換出力の冪乗括弧・再パース意味保存（bug-02）",
+          "status": "executed",
+          "spec": "ztrans(n * 2^n, n, z) -> 2*z*(-2 + z)^-2 が再パースしても同一意味を保つ",
+          "e2e_ids": [
+            "CAT91-003"
+          ],
+          "go_tests": [],
+          "mutation_evidence": null
+        }
+      ]
+    }
+  ]
+}

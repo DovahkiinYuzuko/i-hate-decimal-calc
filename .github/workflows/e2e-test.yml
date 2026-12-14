@@ -32,7 +32,15 @@ jobs:
           IHD_NO_UPDATE_CHECK: "1"
           LANG: "en_US.UTF-8"
         run: |
-          go run ./tools/e2e
+          go run ./tools/e2e -executed-manifest /tmp/ihd_e2e_executed.json
+
+      - name: Audit CAS Test Obligations & Pitfalls against Executed E2E Manifest
+        run: |
+          python3 tools/cas-audit/audit_obligations.py --executed-manifest /tmp/ihd_e2e_executed.json
+
+      - name: Run Repository Linter (including cas-obligations)
+        run: |
+          go run ./tools/repo-lint
 
       - name: Upload Failure Logs
         if: failure()

@@ -6,6 +6,22 @@ import (
 	"github.com/DovahkiinYuzuko/i-hate-decimal-calc/internal/i18n"
 )
 
+// isMatrixZero checks if a matrix element is algebraically zero.
+// It uses fast-path isZero first and falls back to checkIsZeroAlgebraically for composite expressions.
+func isMatrixZero(n Node) bool {
+	if isZero(n) {
+		return true
+	}
+	if n == nil {
+		return false
+	}
+	switch n.(type) {
+	case *RationalNode, *VarNode, *ConstNode:
+		return false
+	}
+	return checkIsZeroAlgebraically(n, nil)
+}
+
 // computeRREF calculates the exact Reduced Row Echelon Form (RREF) of a matrix
 // using Bareiss Fraction-Free Gaussian Elimination followed by back-substitution and normalization.
 // It returns the resulting RREF MatrixNode and a slice of 0-based pivot column indices.
@@ -38,7 +54,7 @@ func computeRREF(m *MatrixNode) (*MatrixNode, []int, error) {
 		// Find pivot row
 		pivotRow := -1
 		for i := r; i < rows; i++ {
-			if !isZero(A[i][lead]) {
+			if !isMatrixZero(A[i][lead]) {
 				pivotRow = i
 				break
 			}
@@ -59,7 +75,8 @@ func computeRREF(m *MatrixNode) (*MatrixNode, []int, error) {
 
 		// Bareiss elimination below row r
 		for i := r + 1; i < rows; i++ {
-			if isZero(A[i][lead]) {
+			if isMatrixZero(A[i][lead]) {
+				A[i][lead] = mustRational(0, 1)
 				continue
 			}
 
@@ -94,6 +111,9 @@ func computeRREF(m *MatrixNode) (*MatrixNode, []int, error) {
 				evaledElem, err := Eval(resElem)
 				if err != nil {
 					evaledElem = resElem
+				}
+				if isMatrixZero(evaledElem) {
+					evaledElem = mustRational(0, 1)
 				}
 				A[i][j] = evaledElem
 			}
