@@ -54,6 +54,12 @@ func simplifySqrtWithEnv(radicand Node, env *Env) (Node, error) {
 				return denested, nil
 			}
 		}
+
+		// 3. Principal square root of Gaussian rational complex numbers a + b*i
+		// when norm squared a^2 + b^2 = r^2 is a rational square (covers all pure imaginary numbers and Pythagorean triples).
+		if complexSqrt, ok := simplifyComplexRationalSqrt(radicand); ok {
+			return complexSqrt, nil
+		}
 		return NewSqrt(radicand), nil
 	}
 
@@ -101,6 +107,68 @@ func simplifySqrtWithEnv(radicand Node, env *Env) (Node, error) {
 	}
 
 	return NewMul([]Node{&RationalNode{Val: coeffRat}, sqrtNode}), nil
+}
+
+// simplifyComplexRationalSqrt computes the principal square root of a Gaussian rational a + b*i
+// when |a + b*i|^2 = a^2 + b^2 = r^2 is a rational square (including all pure imaginary numbers a = 0).
+// Formula: sqrt(a + b*i) = sqrt((r + a)/2) + sgn(b)*sqrt((r - a)/2)*i.
+func simplifyComplexRationalSqrt(radicand Node) (Node, bool) {
+	var aRat, bRat *big.Rat
+	switch v := radicand.(type) {
+	case *ComplexNode:
+		ar, okA := v.Real.(*RationalNode)
+		bi, okB := v.Imag.(*RationalNode)
+		if !okA || !okB || bi.Val.Sign() == 0 {
+			return nil, false
+		}
+		aRat = ar.Val
+		bRat = bi.Val
+	case *ConstNode:
+		if v.Name != "i" {
+			return nil, false
+		}
+		aRat = big.NewRat(0, 1)
+		bRat = big.NewRat(1, 1)
+	case *VarNode:
+		if v.Name != "i" {
+			return nil, false
+		}
+		aRat = big.NewRat(0, 1)
+		bRat = big.NewRat(1, 1)
+	default:
+		return nil, false
+	}
+
+	a2 := new(big.Rat).Mul(aRat, aRat)
+	b2 := new(big.Rat).Mul(bRat, bRat)
+	normSq := new(big.Rat).Add(a2, b2)
+
+	rRat, isSq := isRatPerfectSquare(normSq)
+	if !isSq {
+		return nil, false
+	}
+
+	two := big.NewRat(2, 1)
+	uArg := new(big.Rat).Quo(new(big.Rat).Add(rRat, aRat), two)
+	vArg := new(big.Rat).Quo(new(big.Rat).Sub(rRat, aRat), two)
+
+	uNode, err := simplifySqrt(&RationalNode{Val: uArg})
+	if err != nil {
+		return nil, false
+	}
+	vNode, err := simplifySqrt(&RationalNode{Val: vArg})
+	if err != nil {
+		return nil, false
+	}
+
+	if bRat.Sign() < 0 {
+		vNode, err = simplifyUnaryOp("-", vNode)
+		if err != nil {
+			return nil, false
+		}
+	}
+
+	return NewComplex(uNode, vNode), true
 }
 
 // denestSqrtBinomial attempts to denest sqrt(a + b*sqrt(r)) using Borodin (1985) algorithm.

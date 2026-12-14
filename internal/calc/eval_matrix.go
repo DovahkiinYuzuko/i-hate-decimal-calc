@@ -109,6 +109,9 @@ func evalDetWithLimit(m *MatrixNode, maxSymbolicDim int) (Node, error) {
 
 	n := m.Rows
 	if n == 1 {
+		if isMatrixZero(m.Data[0][0]) {
+			return mustRational(0, 1), nil
+		}
 		return m.Data[0][0], nil
 	}
 
@@ -126,7 +129,14 @@ func evalDetWithLimit(m *MatrixNode, maxSymbolicDim int) (Node, error) {
 		if err != nil {
 			return nil, err
 		}
-		return simplifyAdd([]Node{ad, negBC})
+		res, err := simplifyAdd([]Node{ad, negBC})
+		if err != nil {
+			return nil, err
+		}
+		if isMatrixZero(res) {
+			return mustRational(0, 1), nil
+		}
+		return res, nil
 	}
 
 	// For purely integer matrices (n >= 3), compute via DetModularCRT to avoid swell
@@ -160,7 +170,7 @@ func evalDetWithLimit(m *MatrixNode, maxSymbolicDim int) (Node, error) {
 	var sumTerms []Node
 	for c := 0; c < n; c++ {
 		elem := m.Data[0][c]
-		if isZero(elem) {
+		if isMatrixZero(elem) {
 			continue
 		}
 		sub := submatrix(m, 0, c)
@@ -186,7 +196,14 @@ func evalDetWithLimit(m *MatrixNode, maxSymbolicDim int) (Node, error) {
 	if len(sumTerms) == 0 {
 		return mustRational(0, 1), nil
 	}
-	return simplifyAdd(sumTerms)
+	res, err := simplifyAdd(sumTerms)
+	if err != nil {
+		return nil, err
+	}
+	if isMatrixZero(res) {
+		return mustRational(0, 1), nil
+	}
+	return res, nil
 }
 
 // evalInv calculates the exact matrix inverse using the adjugate matrix method.
@@ -199,7 +216,7 @@ func evalInv(m *MatrixNode) (*MatrixNode, error) {
 	if err != nil {
 		return nil, err
 	}
-	if isZero(d) {
+	if isMatrixZero(d) {
 		return nil, NewSingularMatrixError("math error: singular matrix (det = 0), inverse does not exist")
 	}
 
