@@ -1,9 +1,9 @@
 package calc
 
 import (
-	"github.com/DovahkiinYuzuko/i-hate-decimal-calc/internal/i18n"
 	"fmt"
-	"strings"
+
+	"github.com/DovahkiinYuzuko/i-hate-decimal-calc/internal/i18n"
 )
 
 // -------------------------------------------------------------------------
@@ -20,6 +20,19 @@ import (
 func EvalFourierSeries(args []Node, env *Env) (Node, error) {
 	if len(args) < 1 || len(args) > 4 {
 		return nil, fmt.Errorf("%s", i18n.T("fourier.err_fourier_series_requires_between_1"))
+	}
+
+	// Unpack list-form call: fourier_series(f, [t, L, n])
+	if len(args) == 2 {
+		if listArg, ok := args[1].(*ListNode); ok {
+			if len(listArg.Elements) < 1 || len(listArg.Elements) > 3 {
+				return nil, fmt.Errorf("%s", i18n.T("fourier.err_fourier_series_requires_between_1"))
+			}
+			unpacked := make([]Node, 0, 1+len(listArg.Elements))
+			unpacked = append(unpacked, args[0])
+			unpacked = append(unpacked, listArg.Elements...)
+			args = unpacked
+		}
 	}
 
 	f := args[0]
@@ -213,13 +226,8 @@ func extractFourierVar(node Node, f Node) (string, error) {
 		switch v := node.(type) {
 		case *VarNode:
 			return v.Name, nil
-		case *ConstNode:
-			return v.Name, nil
 		default:
-			str := strings.TrimSpace(node.String())
-			if str != "" {
-				return str, nil
-			}
+			return "", fmt.Errorf("%s", i18n.T("fourier.err_fourier_series_requires_between_1"))
 		}
 	}
 

@@ -60,8 +60,8 @@ const (
 	PREC_LOWEST
 	PREC_RELATIONAL   // > < >= <=
 	PREC_SUM          // + -
-	PREC_PREFIX_MINUS // unary - (lower than POWER, so -3^2 becomes -(3^2))
 	PREC_PRODUCT      // * /
+	PREC_PREFIX_MINUS // unary - (higher than PRODUCT, lower than POWER: -3^2 = -(3^2), a^-1*x = (a^-1)*x)
 	PREC_POWER        // ^ (right-associative)
 	PREC_POSTFIX      // !
 	PREC_INDEX        // [ (array indexing / slicing)

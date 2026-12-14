@@ -290,10 +290,49 @@ func decompose1DCADInternal(polys []*univariatePoly, varName string, env *Env) (
 			continue
 		}
 
-		// 1. Try finding exact symbolic roots for degree <= 2 (rationals, square roots)
+		// 0. Square-free reduction & exact rational root extraction before degree <= 2 / Sturm fallback
+		pWork := pTrimmed
+		if dP := polyDeriv1D(pWork); dP != nil {
+			if g, gErr := polyGCD1D(pWork, dP); gErr == nil && g != nil && g.degree() > 0 {
+				if sqf := polyDivExact1D(pWork, g); sqf != nil && sqf.degree() > 0 {
+					pWork = sqf
+				}
+			}
+		}
+
 		var foundExact bool
-		if pTrimmed.degree() <= 2 {
-			exactRoots, err := solveExactRoots(pTrimmed.toNode(), varName)
+		var extractedAnyRational bool
+		if pWork.degree() > 2 {
+			ratRoots := findUnivariatePolyRationalRoots(pWork)
+			for _, rr := range ratRoots {
+				rCopy := new(big.Rat).Set(rr)
+				rNode := &RationalNode{Val: rCopy}
+				allRoots = append(allRoots, cad1DRoot{
+					node: rNode,
+					low:  new(big.Rat).Set(rCopy),
+					high: new(big.Rat).Set(rCopy),
+					poly: pTrimmed,
+				})
+				extractedAnyRational = true
+				lin := &univariatePoly{
+					varName: varName,
+					coeffs:  []Node{&RationalNode{Val: new(big.Rat).Neg(rCopy)}, mustRational(1, 1)},
+				}
+				for {
+					q, rem, okDiv := polyDivide(pWork, lin)
+					if !okDiv || !isPolyZero(rem) {
+						break
+					}
+					pWork = q
+				}
+			}
+		}
+
+		// 1. Try finding exact symbolic roots for degree <= 2 (rationals, square roots)
+		if pWork.degree() <= 0 {
+			foundExact = extractedAnyRational
+		} else if pWork.degree() <= 2 {
+			exactRoots, err := solveExactRoots(pWork.toNode(), varName)
 			if err == nil && len(exactRoots) > 0 {
 				for _, r := range exactRoots {
 					low, high, ok := getExactRootBounds(r)
@@ -310,10 +349,10 @@ func decompose1DCADInternal(polys []*univariatePoly, varName string, env *Env) (
 			}
 		}
 
-		if !foundExact {
+		if !foundExact && pWork.degree() > 0 {
 			// 2. For degree >= 3 or when exact roots are not cleanly isolated in R,
 			// strictly use Sturm real root isolation (Collins 1975, Brown 2001)
-			isolations, err := EvalIsolateRoots(pTrimmed.toNode(), varName, nil, nil, env)
+			isolations, err := EvalIsolateRoots(pWork.toNode(), varName, nil, nil, env)
 			if err == nil {
 				if list, ok := isolations.(*ListNode); ok {
 					for _, elem := range list.Elements {
@@ -1088,17 +1127,15 @@ func computeBrownMcCallumProjection(polys []Node, vars []string, env *Env) ([][]
 				}
 			}
 
-			// 2. Discriminant via resultant with derivative
+			// 2. Discriminant via resultant with derivative (use pure polyDeriv1D to avoid leaking internal diff steps to --explain)
 			if polyObj.degree() > 1 {
-				dp, err := differentiate(p, elimVar)
-				if err == nil {
-					res, err := EvalResultant(p, dp, elimVar, env)
-					if err == nil && !isConstantNode(res) {
-						sRes := res.String()
-						if !seen[sRes] {
-							seen[sRes] = true
-							nextSet = append(nextSet, res)
-						}
+				dp := polyDeriv1D(polyObj).toNode()
+				res, err := EvalResultant(p, dp, elimVar, env)
+				if err == nil && !isConstantNode(res) {
+					sRes := res.String()
+					if !seen[sRes] {
+						seen[sRes] = true
+						nextSet = append(nextSet, res)
 					}
 				}
 			}
@@ -1252,17 +1289,15 @@ func computeCollinsHongProjection(polys []Node, vars []string, env *Env) ([][]No
 				}
 			}
 
-			// 2. Discriminant via resultant with derivative
+			// 2. Discriminant via resultant with derivative (use pure polyDeriv1D to avoid leaking internal diff steps to --explain)
 			if polyObj.degree() > 1 {
-				dp, err := differentiate(p, elimVar)
-				if err == nil {
-					res, err := EvalResultant(p, dp, elimVar, env)
-					if err == nil && !isConstantNode(res) && !isZero(res) {
-						sRes := res.String()
-						if !seen[sRes] {
-							seen[sRes] = true
-							nextSet = append(nextSet, res)
-						}
+				dp := polyDeriv1D(polyObj).toNode()
+				res, err := EvalResultant(p, dp, elimVar, env)
+				if err == nil && !isConstantNode(res) && !isZero(res) {
+					sRes := res.String()
+					if !seen[sRes] {
+						seen[sRes] = true
+						nextSet = append(nextSet, res)
 					}
 				}
 			}

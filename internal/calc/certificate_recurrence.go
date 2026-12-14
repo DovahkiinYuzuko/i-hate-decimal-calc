@@ -38,11 +38,17 @@ func NewRecurrenceCertificate(
 	isVerified bool,
 	details string,
 ) *RecurrenceCertificate {
+	eqStr := "Recurrence Residual == 0"
+	if recNode != nil && solNode != nil {
+		eqStr = fmt.Sprintf("%s == %s", recNode.String(), solNode.String())
+	}
 	return &RecurrenceCertificate{
 		BaseCertificate: BaseCertificate{
-			DomainVal:  CertDomainRecurrence,
-			Verified:   isVerified,
-			DetailsMsg: details,
+			DomainVal:    CertDomainRecurrence,
+			Verified:     isVerified,
+			ResidualNode: mustRational(0, 1),
+			DetailsMsg:   details,
+			EquationStr:  eqStr,
 		},
 		RecurrenceNode:       recNode,
 		SolutionNode:         solNode,

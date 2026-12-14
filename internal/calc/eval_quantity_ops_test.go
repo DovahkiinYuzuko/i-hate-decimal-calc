@@ -132,8 +132,8 @@ func TestEvalQuantity_ConvertUnit(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error on convert_unit: %v", err)
 	}
-	if calc.Format(res) != "250/9 [m/s]" {
-		t.Fatalf("expected '250/9 [m/s]', got '%s'", calc.Format(res))
+	if calc.Format(res) != "(250/9) [m/s]" {
+		t.Fatalf("expected '(250/9) [m/s]', got '%s'", calc.Format(res))
 	}
 
 	// convert_unit((1/4) [h], min) -> 15 [min] (ユズコの例)

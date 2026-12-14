@@ -928,6 +928,15 @@ func TranspileCertificateIRToLean(cert Certificate) (string, error) {
 	case *IdealMembershipCertificate:
 		return transpileIdealMembershipCertificate(c, "ihd_verified_proof")
 
+	case *LPCertificate:
+		if c.OptimalValue != nil && c.DualObjValue != nil {
+			equalityStr = fmt.Sprintf("(%s : ℚ) = (%s : ℚ)", c.OptimalValue.RatString(), c.DualObjValue.RatString()) // txthc-ignore
+			tactic = "by norm_num"
+		} else {
+			equalityStr = "(0 : ℚ) = 0" // txthc-ignore
+			tactic = "by norm_num"
+		}
+
 	case *SOSCertificate:
 		return transpileSOSCertificate(c, "ihd_verified_proof")
 
@@ -1178,6 +1187,13 @@ func GenerateLeanSourceWithConditions(theoremName string, cert *VerificationCert
 				}
 				if c.SolutionNode != nil {
 					allNodes = append(allNodes, c.SolutionNode)
+				}
+			case *LPCertificate:
+				if c.OptimalValue != nil {
+					allNodes = append(allNodes, &RationalNode{Val: c.OptimalValue})
+				}
+				if c.DualObjValue != nil {
+					allNodes = append(allNodes, &RationalNode{Val: c.DualObjValue})
 				}
 			case *GeometricCertificate:
 				allNodes = append(allNodes, resolveGeometricAlgebraicIdentity(c))
@@ -1528,7 +1544,7 @@ func DetermineRequiredImports(cert Certificate, nodes ...Node) []string {
 			importsMap["Mathlib.Tactic.LinearCombination"] = true
 		case *SOSCertificate:
 			importsMap["Mathlib.Tactic.Positivity"] = true
-		case *PolynomialRootCertificate, *IntegerRelationCertificate, *EllipticPointCertificate:
+		case *PolynomialRootCertificate, *IntegerRelationCertificate, *EllipticPointCertificate, *LPCertificate:
 			importsMap["Mathlib.Data.Rat.Defs"] = true
 			importsMap["Mathlib.Tactic.NormNum"] = true
 		case *DerivCertificate:

@@ -5,6 +5,7 @@ import (
 	"math/big"
 
 	"github.com/DovahkiinYuzuko/i-hate-decimal-calc/internal/i18n"
+	"github.com/DovahkiinYuzuko/i-hate-decimal-calc/internal/lp"
 )
 
 // VerificationDomain defines the mathematical domain of the verified operation.
@@ -37,6 +38,7 @@ const (
 	DomainGame          VerificationDomain = "game"
 	DomainProbability   VerificationDomain = "probability"
 	DomainNumberTheory  VerificationDomain = "number_theory"
+	DomainLP            VerificationDomain = "lp"
 )
 
 // VerificationCertificate represents a certified mathematical proof of correctness.
@@ -266,6 +268,10 @@ func VerifyComputation(expr, result Node, env *Env) (*VerificationCertificate, e
 		case "crt":
 			_ = fsm.TransitionTo(VerifyStateTargetClassified)
 			return verifyCRT(fn, result, env, fsm)
+
+		case "lp_maximize", "lp_minimize":
+			_ = fsm.TransitionTo(VerifyStateTargetClassified)
+			return verifyLP(fn, result, env, fsm)
 		}
 
 	case *RelOpNode:
@@ -3870,5 +3876,101 @@ func verifySolveDiophantine(fn *FuncNode, result Node, env *Env, fsm *VerifyLife
 		IsVerified: false,
 		Details:    details,
 		State:      VerifyStateRefuted,
+	}, nil
+}
+
+// verifyLP independently verifies lp_maximize / lp_minimize using exact rational duality and Farkas certificates.
+func verifyLP(fn *FuncNode, result Node, env *Env, fsm *VerifyLifecycleFSM) (*VerificationCertificate, error) {
+	sense := lp.OptMaximize
+	senseStr := "maximize"
+	if fn.Name == "lp_minimize" {
+		sense = lp.OptMinimize
+		senseStr = "minimize"
+	}
+
+	prob, varUnits, err := parseLPProblem(sense, fn.Args, env)
+	if err != nil {
+		_ = fsm.TransitionTo(VerifyStateRefuted)
+		return &VerificationCertificate{
+			Domain:     DomainLP,
+			Equation:   fn.String(),
+			Residual:   mustRational(1, 1),
+			IsVerified: false,
+			Details:    err.Error(),
+			State:      VerifyStateRefuted,
+		}, nil
+	}
+
+	res, err := lp.Solve(prob)
+	if err != nil {
+		_ = fsm.TransitionTo(VerifyStateRefuted)
+		return &VerificationCertificate{
+			Domain:     DomainLP,
+			Equation:   fn.String(),
+			Residual:   mustRational(1, 1),
+			IsVerified: false,
+			Details:    err.Error(),
+			State:      VerifyStateRefuted,
+		}, nil
+	}
+
+	if err := lp.SanitizeAndVerifyCertificate(prob, res.Certificate); err != nil {
+		_ = fsm.TransitionTo(VerifyStateRefuted)
+		return &VerificationCertificate{
+			Domain:     DomainLP,
+			Equation:   fn.String(),
+			Residual:   mustRational(1, 1),
+			IsVerified: false,
+			Details:    err.Error(),
+			State:      VerifyStateRefuted,
+		}, nil
+	}
+
+	expectedNode := formatLPResult(prob, res, varUnits)
+	matches := expectedNode != nil && result != nil && expectedNode.Equal(result)
+
+	var optVal, dualVal *big.Rat
+	var primalVals []*big.Rat
+	statusStr := fmt.Sprintf("%v", res.Status)
+	if res.OptimalValue != nil {
+		optVal = new(big.Rat).Set(res.OptimalValue)
+		dualVal = new(big.Rat).Set(res.OptimalValue)
+	}
+	if res.Certificate != nil {
+		for _, v := range res.Certificate.PrimalPoint {
+			if v != nil {
+				primalVals = append(primalVals, new(big.Rat).Set(v))
+			} else {
+				primalVals = append(primalVals, big.NewRat(0, 1))
+			}
+		}
+	}
+
+	if !matches {
+		_ = fsm.TransitionTo(VerifyStateRefuted)
+		details := fmt.Sprintf("LP result mismatch: expected %s, got %s", expectedNode.String(), result.String())
+		certIR := NewLPCertificate(fn, result, senseStr, optVal, dualVal, statusStr, prob.VarNames, primalVals, false, details)
+		return &VerificationCertificate{
+			Domain:     DomainLP,
+			Equation:   certIR.EquationString(),
+			Residual:   mustRational(1, 1),
+			IsVerified: false,
+			Details:    details,
+			State:      VerifyStateRefuted,
+			CertIR:     certIR,
+		}, nil
+	}
+
+	_ = fsm.TransitionTo(VerifyStateCertified)
+	details := fmt.Sprintf("LP %s verified (%s)", senseStr, statusStr)
+	certIR := NewLPCertificate(fn, result, senseStr, optVal, dualVal, statusStr, prob.VarNames, primalVals, true, details)
+	return &VerificationCertificate{
+		Domain:     DomainLP,
+		Equation:   certIR.EquationString(),
+		Residual:   certIR.Residual(),
+		IsVerified: true,
+		Details:    details,
+		State:      VerifyStateCertified,
+		CertIR:     certIR,
 	}, nil
 }

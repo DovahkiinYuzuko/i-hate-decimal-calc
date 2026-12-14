@@ -248,41 +248,16 @@ func boolToString(b bool) string {
 }
 
 func isAllRealLine(list *ListNode) bool {
-	if list == nil || len(list.Elements) == 0 {
+	if list == nil || len(list.Elements) != 1 {
 		return false
 	}
-	if len(list.Elements) == 1 {
-		pair, ok := list.Elements[0].(*ListNode)
-		if !ok || len(pair.Elements) != 2 {
-			return false
-		}
-		l, okL := pair.Elements[0].(*VarNode)
-		r, okR := pair.Elements[1].(*VarNode)
-		return okL && okR && l.Name == "-inf" && r.Name == "inf"
-	}
-	// Check if chained intervals cover [-inf, inf] (e.g. [[-inf, 0], [0, inf]])
-	firstPair, ok1 := list.Elements[0].(*ListNode)
-	lastPair, ok2 := list.Elements[len(list.Elements)-1].(*ListNode)
-	if !ok1 || !ok2 || len(firstPair.Elements) != 2 || len(lastPair.Elements) != 2 {
+	pair, ok := list.Elements[0].(*ListNode)
+	if !ok || len(pair.Elements) != 2 {
 		return false
 	}
-	l0, okL0 := firstPair.Elements[0].(*VarNode)
-	rLast, okRLast := lastPair.Elements[1].(*VarNode)
-	if !okL0 || !okRLast || l0.Name != "-inf" || rLast.Name != "inf" {
-		return false
-	}
-	// Check continuity between intervals
-	for i := 0; i < len(list.Elements)-1; i++ {
-		p1, okP1 := list.Elements[i].(*ListNode)
-		p2, okP2 := list.Elements[i+1].(*ListNode)
-		if !okP1 || !okP2 || len(p1.Elements) != 2 || len(p2.Elements) != 2 {
-			return false
-		}
-		if !p1.Elements[1].Equal(p2.Elements[0]) {
-			return false
-		}
-	}
-	return true
+	l, okL := pair.Elements[0].(*VarNode)
+	r, okR := pair.Elements[1].(*VarNode)
+	return okL && okR && l.Name == "-inf" && r.Name == "inf"
 }
 
 func makeRelOp(lhs Node, op string, rhs Node, env *Env) Node {
