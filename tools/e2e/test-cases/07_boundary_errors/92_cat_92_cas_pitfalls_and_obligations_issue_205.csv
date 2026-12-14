@@ -1,0 +1,15 @@
+id,category,flags,pipe_input,match_mode,expected_stdout,expected_stderr,expected_exit_code,deduction_method,description
+CAT92-001,cat_92_cas_pitfalls_and_obligations_issue_205,"""sqrt(x^2) - abs(x)""",,exact,0,,0,deductive,PIT-SQRT-X2-ABS: sqrt(x^2) simplifies to abs(x) for real x
+CAT92-002,cat_92_cas_pitfalls_and_obligations_issue_205,"""log(-1)""",,error,,,1,contradiction,PIT-LOG-DOMAIN-LOG10: Common logarithm rejects negative real argument in real mode
+CAT92-003,cat_92_cas_pitfalls_and_obligations_issue_205,"""rank([[sin(pi/6) - 1/2, 1], [0, 1]])""",,exact,1,,0,contradiction,PIT-HIDDEN-ZERO-PIVOT-RANK-SPECIAL: Special-angle hidden zero pivot must not inflate rank
+CAT92-004,cat_92_cas_pitfalls_and_obligations_issue_205,"""rank([[sin(x)^2 + cos(x)^2 - 1, 1], [0, 1]])""",,exact,1,,0,contradiction,PIT-HIDDEN-ZERO-PIVOT-RANK-TRIG: Trig-identity hidden zero pivot must not inflate rank (issue-205.1)
+CAT92-005,cat_92_cas_pitfalls_and_obligations_issue_205,"""det([[sin(x)^2 + cos(x)^2 - 1, 1], [0, 1]])""",,exact,0,,0,contradiction,Hidden zero pivot determinant collapses algebraically to 0 (issue-205.1)
+CAT92-006,cat_92_cas_pitfalls_and_obligations_issue_205,"""inv([[sin(x)^2 + cos(x)^2 - 1, 1], [0, 1]])""",,error,,,1,contrapositive,Hidden zero pivot inverse must reject singular matrix (issue-205.1)
+CAT92-007,cat_92_cas_pitfalls_and_obligations_issue_205,"""sqrt(1/i) - 1/sqrt(i)""",,exact,0,,0,deductive,PIT-WESTER-K10: Complex principal square root identity sqrt(1/i) - 1/sqrt(i) == 0 (issue-205.1)
+CAT92-008,cat_92_cas_pitfalls_and_obligations_issue_205,"""expand(factor(x^3 - 6*x^2 + 11*x - 6))""",,exact,-6 + 11*x - 6*x^2 + x^3,,0,metamorphic,PIT-NOOP-FACTOR-EXPAND: Reducible cubic round-trip prevents no-op factor/expand
+CAT92-009,cat_92_cas_pitfalls_and_obligations_issue_205,"""factor(x^2 + 1)""",,exact,1 + x^2,,0,metamorphic,PIT-NOOP-FACTOR-EXPAND: Irreducible quadratic anchor remains unchanged under factor
+CAT92-010,cat_92_cas_pitfalls_and_obligations_issue_205,,"assume(x > 0)
+clear_assumptions()
+assumptions()",exact,"ok
+ok
+[]",,0,deductive,Assumptions lifecycle: clear_assumptions clears previously registered assumptions

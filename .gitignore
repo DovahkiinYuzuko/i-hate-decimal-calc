@@ -124,3 +124,8 @@
 !tools/repo-lint/internal/
 !tools/repo-lint/internal/lint/
 !tools/repo-lint/internal/lint/*.go
+
+!tools/cas-audit/
+!tools/cas-audit/*.py
+!tools/cas-audit/*.json
+!tools/cas-audit/README.md

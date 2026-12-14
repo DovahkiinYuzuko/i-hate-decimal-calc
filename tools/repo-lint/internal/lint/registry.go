@@ -11,5 +11,6 @@ func DefaultRunner() *Runner {
 	r.RegisterChecker(NewLeanPinningChecker())
 	RegisterGoHygieneAnalyzers(r)
 	r.RegisterChecker(NewE2ECSVChecker())
+	r.RegisterChecker(NewCASObligationsChecker())
 	return r
 }
