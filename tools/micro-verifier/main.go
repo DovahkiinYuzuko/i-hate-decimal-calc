@@ -71,6 +71,10 @@ func verifyCertificateFile(filePath string) (bool, error) {
 		return false, fmt.Errorf("missing certificate version")
 	}
 
+	if !cert.IsVerified {
+		return false, fmt.Errorf("certificate is marked is_verified=false") // txthc-ignore
+	}
+
 	if len(cert.Steps) == 0 {
 		return false, fmt.Errorf("certificate has empty steps")
 	}
@@ -81,6 +85,10 @@ func verifyCertificateFile(filePath string) (bool, error) {
 
 	normOriginal := normalizeExpr(cert.Original)
 	normResult := normalizeExpr(cert.Result)
+
+	if normOriginal == "" || normResult == "" {
+		return false, fmt.Errorf("certificate original and result must not be empty") // txthc-ignore
+	}
 
 	for i, step := range cert.Steps {
 		if step.StepNumber != i+1 {
@@ -94,8 +102,12 @@ func verifyCertificateFile(filePath string) (bool, error) {
 		normBefore := normalizeExpr(step.Before)
 		normAfter := normalizeExpr(step.After)
 
+		if normBefore == "" || normAfter == "" {
+			return false, fmt.Errorf("step %d before/after must not be empty", step.StepNumber) // txthc-ignore
+		}
+
 		// Check first step origin
-		if i == 0 && normOriginal != "" {
+		if i == 0 {
 			if normBefore != normOriginal && !strings.Contains(normBefore, normOriginal) && !strings.Contains(normOriginal, normBefore) {
 				return false, fmt.Errorf("step 1 origin mismatch: expected %q, got %q", cert.Original, step.Before)
 			}
@@ -110,7 +122,7 @@ func verifyCertificateFile(filePath string) (bool, error) {
 		}
 
 		// Check final step result
-		if i == len(cert.Steps)-1 && normResult != "" {
+		if i == len(cert.Steps)-1 {
 			if normAfter != normResult && !strings.Contains(normAfter, normResult) && !strings.Contains(normResult, normAfter) {
 				return false, fmt.Errorf("final step %d result mismatch: expected %q, got %q", step.StepNumber, cert.Result, step.After)
 			}

@@ -215,9 +215,10 @@ func EvalChromaticPolynomial(args []Node) (Node, error) {
 	}
 
 	if evalK != nil {
-		subEnv := NewEnv()
-		subEnv.Set("k", evalK)
-		return EvalWithEnv(polyNode, subEnv)
+		if v, ok := evalK.(*VarNode); ok && v.Name == "k" {
+			return polyNode, nil
+		}
+		return Eval(Substitute(polyNode, "k", evalK))
 	}
 
 	return polyNode, nil

@@ -236,7 +236,7 @@ func (n *PowNode) Type() NodeType { return NodePow }
 func (n *PowNode) String() string {
 	baseStr := n.Base.String()
 	switch n.Base.(type) {
-	case *AddNode, *MulNode, *UnaryOpNode, *ComplexNode:
+	case *AddNode, *MulNode, *UnaryOpNode, *ComplexNode, *PowNode:
 		baseStr = fmt.Sprintf("(%s)", baseStr)
 	}
 	return fmt.Sprintf("%s^%s", baseStr, n.Exp.String())

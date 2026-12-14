@@ -77,6 +77,11 @@ func evalDefiniteIntegral(expr Node, varName string, a, b Node) (Node, error) {
 		return evalPiecewiseDefiniteIntegral(pw, varName, a, b)
 	}
 
+	// 0. Detect non-integrable poles / singularities inside [min(a,b), max(a,b)]
+	if err := checkDefiniteIntegralSingularities(evaledExpr, varName, a, b); err != nil {
+		return nil, err
+	}
+
 	// 1. Compute indefinite integral F(x)
 	F, err := integrateCore(expr, varName)
 	if err != nil {
@@ -108,6 +113,84 @@ func evalDefiniteIntegral(expr Node, varName string, a, b Node) (Node, error) {
 	}
 	RecordTraceRewrite(RuleIntegrate, expr, res, i18n.T("trace.definite_integral", a.String(), b.String(), expr.String(), varName, varName, a.String(), b.String(), res.String()))
 	return res, nil
+}
+
+// checkDefiniteIntegralSingularities checks if expr has poles/singularities in [min(a,b), max(a,b)].
+func checkDefiniteIntegralSingularities(expr Node, varName string, a, b Node) error {
+	evalA, errA := Eval(a)
+	evalB, errB := Eval(b)
+	if errA != nil || errB != nil || evalA == nil || evalB == nil {
+		return nil
+	}
+	ratA, okA := evalA.(*RationalNode)
+	ratB, okB := evalB.(*RationalNode)
+	if !okA || !okB {
+		return nil
+	}
+	lo := new(big.Rat).Set(ratA.Val)
+	hi := new(big.Rat).Set(ratB.Val)
+	if lo.Cmp(hi) == 0 {
+		return nil
+	}
+	if lo.Cmp(hi) > 0 {
+		lo, hi = hi, lo
+	}
+
+	// Collect denominator-like subexpressions (negative powers) in expr
+	var denomNodes []Node
+	Walk(expr, func(n Node) bool {
+		if p, ok := n.(*PowNode); ok {
+			if rExp, okR := p.Exp.(*RationalNode); okR && rExp.Val.Sign() < 0 {
+				denomNodes = append(denomNodes, p.Base)
+			} else if uop, okU := p.Exp.(*UnaryOpNode); okU && uop.Op == "-" {
+				denomNodes = append(denomNodes, p.Base)
+			}
+		}
+		return true
+	})
+
+	for _, d := range denomNodes {
+		if !containsVar(d, varName) {
+			continue
+		}
+		// Check endpoint zeroes directly
+		for _, ep := range []*big.Rat{lo, hi} {
+			epVal, err := Eval(Substitute(d, varName, &RationalNode{Val: new(big.Rat).Set(ep)}))
+			if err == nil && isZero(epVal) {
+				return NewDomainError("integral.err_divergent_integral", "")
+			}
+		}
+		// Check polynomial real roots in [lo, hi] via Sturm isolation
+		if poly, ok := extractPoly(d, varName); ok && poly.degree() > 0 {
+			isolations, err := EvalIsolateRoots(poly.toNode(), varName, nil, nil, NewEnv())
+			if err == nil {
+				if list, okL := isolations.(*ListNode); okL {
+					for _, elem := range list.Elements {
+						if pair, okP := elem.(*ListNode); okP && len(pair.Elements) == 2 {
+							rLow, ok1 := pair.Elements[0].(*RationalNode)
+							rHigh, ok2 := pair.Elements[1].(*RationalNode)
+							if ok1 && ok2 {
+								// Root interval [rLow, rHigh] overlaps [lo, hi]
+								if rHigh.Val.Cmp(lo) >= 0 && rLow.Val.Cmp(hi) <= 0 {
+									// If strict overlap or verified inside [lo, hi]
+									if rLow.Val.Cmp(lo) >= 0 && rHigh.Val.Cmp(hi) <= 0 {
+										return NewDomainError("integral.err_divergent_integral", "")
+									}
+									// Boundary overlap: check rational roots
+									for _, rr := range findUnivariatePolyRationalRoots(poly) {
+										if rr.Cmp(lo) >= 0 && rr.Cmp(hi) <= 0 {
+											return NewDomainError("integral.err_divergent_integral", "")
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return nil
 }
 
 // evalPiecewiseDefiniteIntegral splits integration interval [a, b] at piecewise boundaries and integrates each sub-interval.

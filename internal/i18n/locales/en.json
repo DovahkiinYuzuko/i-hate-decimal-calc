@@ -677,6 +677,7 @@
   },
   "integral": {
     "err_cannot_integrate_nil_expression": "cannot integrate nil expression",
+    "err_divergent_integral": "definite integral diverges due to singularity in integration interval",
     "err_cannot_transition_to_nonelementarycertified_algorithmic": "cannot transition to NonelementaryCertified: algorithmic completeness not proven for this tower",
     "err_division_by_zero_polynomial": "division by zero polynomial",
     "err_hermite_reduction_failed": "Hermite reduction failed: %v",

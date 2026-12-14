@@ -677,6 +677,7 @@
   },
   "integral": {
     "err_cannot_integrate_nil_expression": "nil の式を積分することはできません",
+    "err_divergent_integral": "積分区間内に特異点（極）が含まれるため定積分が発散します",
     "err_cannot_transition_to_nonelementarycertified_algorithmic": "NonelementaryCertified に遷移できません: このタワーに対するアルゴリズムの完全性が証明されていません",
     "err_division_by_zero_polynomial": "ゼロ多項式による除算です",
     "err_hermite_reduction_failed": "エルミート簡約に失敗しました: %v",

@@ -114,7 +114,7 @@ func formatNode(n Node, opts FormatOptions) string {
 		baseStr := formatNode(v.Base, opts)
 		expStr := formatNode(v.Exp, opts)
 		switch b := v.Base.(type) {
-		case *AddNode, *MulNode, *UnaryOpNode, *ComplexNode:
+		case *AddNode, *MulNode, *UnaryOpNode, *ComplexNode, *PowNode:
 			baseStr = fmt.Sprintf("(%s)", baseStr)
 		case *RationalNode:
 			if b.Val.Sign() < 0 {
@@ -194,6 +194,14 @@ func formatNode(n Node, opts FormatOptions) string {
 
 	case *QuantityNode:
 		valStr := formatNode(v.Value, opts)
+		switch val := v.Value.(type) {
+		case *AddNode, *MulNode, *PowNode, *UnaryOpNode, *ComplexNode:
+			valStr = fmt.Sprintf("(%s)", valStr)
+		case *RationalNode:
+			if !val.Val.IsInt() || val.Val.Sign() < 0 {
+				valStr = fmt.Sprintf("(%s)", valStr)
+			}
+		}
 		unitStr := v.DisplayUnit
 		if unitStr == "" {
 			unitStr = v.Dimensions.String()
@@ -466,7 +474,7 @@ func formatLaTeXNode(n Node) string {
 		baseStr := formatLaTeXNode(v.Base)
 		expStr := formatLaTeXNode(v.Exp)
 		switch v.Base.(type) {
-		case *AddNode, *MulNode, *UnaryOpNode, *ComplexNode:
+		case *AddNode, *MulNode, *UnaryOpNode, *ComplexNode, *PowNode:
 			baseStr = fmt.Sprintf("(%s)", baseStr)
 		}
 		return fmt.Sprintf("%s^{%s}", baseStr, expStr)
@@ -513,6 +521,35 @@ func formatLaTeXNode(n Node) string {
 
 	case *RuleNode:
 		return fmt.Sprintf("%s \\to %s", formatLaTeXNode(v.LHS), formatLaTeXNode(v.RHS))
+
+	case *RelOpNode:
+		op := v.Op
+		switch op {
+		case "<=":
+			op = `\le`
+		case ">=":
+			op = `\ge`
+		case "!=":
+			op = `\ne`
+		case "==":
+			op = "="
+		}
+		return fmt.Sprintf("%s %s %s", formatLaTeXNode(v.LHS), op, formatLaTeXNode(v.RHS))
+
+	case *PiecewiseNode:
+		parts := make([]string, 0, len(v.Cases)+1)
+		for _, c := range v.Cases {
+			exprStr := formatLaTeXNode(c.Expr)
+			if c.Condition == nil {
+				parts = append(parts, fmt.Sprintf(`%s & \text{otherwise}`, exprStr))
+			} else {
+				parts = append(parts, fmt.Sprintf(`%s & \text{if } %s`, exprStr, formatLaTeXNode(c.Condition)))
+			}
+		}
+		if v.Otherwise != nil {
+			parts = append(parts, fmt.Sprintf(`%s & \text{otherwise}`, formatLaTeXNode(v.Otherwise)))
+		}
+		return fmt.Sprintf(`\begin{cases} %s \end{cases}`, strings.Join(parts, ` \\ `))
 
 	case *WildcardNode:
 		return v.Name
@@ -694,7 +731,7 @@ func formatTypstNode(n Node) string {
 		baseStr := formatTypstNode(v.Base)
 		expStr := formatTypstNode(v.Exp)
 		switch v.Base.(type) {
-		case *AddNode, *MulNode, *UnaryOpNode, *ComplexNode:
+		case *AddNode, *MulNode, *UnaryOpNode, *ComplexNode, *PowNode:
 			baseStr = fmt.Sprintf("(%s)", baseStr)
 		}
 		switch exp := v.Exp.(type) {
@@ -756,6 +793,21 @@ func formatTypstNode(n Node) string {
 
 	case *RuleNode:
 		return fmt.Sprintf("%s arrow.r %s", formatTypstNode(v.LHS), formatTypstNode(v.RHS))
+
+	case *PiecewiseNode:
+		parts := make([]string, 0, len(v.Cases)+1)
+		for _, c := range v.Cases {
+			exprStr := formatTypstNode(c.Expr)
+			if c.Condition == nil {
+				parts = append(parts, fmt.Sprintf(`%s & "otherwise"`, exprStr))
+			} else {
+				parts = append(parts, fmt.Sprintf(`%s & "if" %s`, exprStr, formatTypstNode(c.Condition)))
+			}
+		}
+		if v.Otherwise != nil {
+			parts = append(parts, fmt.Sprintf(`%s & "otherwise"`, formatTypstNode(v.Otherwise)))
+		}
+		return fmt.Sprintf("cases(%s)", strings.Join(parts, ", "))
 
 	case *WildcardNode:
 		return v.Name
@@ -1049,7 +1101,7 @@ func nodeToBox(n Node) Box {
 		baseBox := nodeToBox(v.Base)
 		expBox := nodeToBox(v.Exp)
 		switch v.Base.(type) {
-		case *AddNode, *MulNode, *UnaryOpNode, *ComplexNode:
+		case *AddNode, *MulNode, *UnaryOpNode, *ComplexNode, *PowNode:
 			baseBox = hConcat(newTextBox("("), baseBox, newTextBox(")"))
 		}
 		return hConcat(baseBox, newTextBox("^"), expBox)

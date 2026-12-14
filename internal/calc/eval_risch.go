@@ -166,14 +166,115 @@ func HermiteReduce(P, Q *univariatePoly, varName string) (g Node, A, B *univaria
 	// Remainder A / B where B is square-free
 	dFinal := polyDeriv1D(curQ)
 	gFinal, _ := polyGCD1D(curQ, dFinal)
+	if gFinal != nil && gFinal.degree() > 0 {
+		// General Ostrogradsky-Hermite reduction step using extended Euclidean algorithm:
+		// Let U = curQ / gFinal (square-free part of highest-multiplicity factors).
+		// Wait: U = gFinal / gcd(gFinal, gFinal'), or simply reduce via U = curQ / gFinal when gcd(U, curQ/U) == 1.
+		// More generally, Yun's / Bronstein's step: V = curQ / gFinal, W = gcd(V, gFinal),
+		// actually V is square-free (contains every distinct factor of curQ to power 1).
+		// Wait: if factor p^k divides curQ (k>=2), then p divides V and p^(k-1) divides gFinal.
+		// Standard Mack/Bronstein step:
+		// Solve S * (-V * gFinal'/gFinal) + T * gFinal = ... or even simpler:
+		// Compute S, T with S*V' + T*V = 1? No, V has multiplicity 1 in curQ/gFinal? No, V = curQ / gFinal is square-free!
+		// Wait: if curQ = p^2 * q (q square-free), gFinal = p, V = p * q. Then V' = p' q + p q', so p does NOT divide V'!
+		// Thus gcd(V, gFinal) = p, while factors with multiplicity 1 divide V/gcd(V,gFinal).
+		// For factor W = V / gcd(V, gFinal) (multiplicity 1) and gFinal (multiplicity >= 1):
+		// Let U = gcd(V, gFinal)? No, if curQ = x^2, V = x, gFinal = x, V' = 1, gcd(V, V') = 1!
+		// Even simpler: compute square-free part U = V, check if curQ == U^m? No, iterate while gFinal.degree() > 0:
+		for gFinal != nil && gFinal.degree() > 0 {
+			V := polyDivExact1D(curQ, gFinal)
+			if V == nil || V.degree() == 0 {
+				break
+			}
+			// Factor out multiplicity-1 part from V so U divides gFinal as well:
+			// Let g2 = gcd(gFinal, gFinal'), V2 = gFinal / g2 (all factors with multiplicity >= 2 in curQ).
+			// Better: standard Yun step on curQ:
+			// C = gFinal, D = polySub1D(polyDeriv1D(curQ), ...)?
+			// Actually: if curQ = prod B_i^i, V = curQ / gFinal = prod B_i.
+			// And U_mult = gcd(V, gFinal) = prod_{i>=2} B_i (square-free!).
+			// Let Q_rem = curQ / U_mult (so curQ = U_mult * Q_rem).
+			// Actually, let k be highest power? Not needed: reduce P / (V * gFinal) by solving:
+			// d/dx(B / gFinal) + A / V = curP / curQ
+			// Multiply by curQ = V * gFinal:
+			// B' * V - B * (V * gFinal' / gFinal) + A * gFinal = curP
+			// Since V * gFinal' / gFinal = (curQ' - V' * gFinal) / ... wait:
+			// curQ' = V' * gFinal + V * gFinal' => V * gFinal' / gFinal = curQ'/gFinal - V' (exact polynomial!).
+			// Let W = polySub1D(polyDivExact1D(polyDeriv1D(curQ), gFinal), polyDeriv1D(V)) -> W = V * gFinal' / gFinal!
+			// Modulo V: B * (-W) + A * gFinal = curP (mod V)... wait gcd(W, V) is NOT 1 if multiplicity-1 factors exist?
+			// Wait: if factor q has multiplicity 1 in curQ, q divides V, q does NOT divide gFinal, so q divides gFinal's complement, meaning W = V*gFinal'/gFinal is divisible by q! So gcd(W, V) contains q!
+			// Therefore, split off multiplicity-1 part first: let D = gFinal, U = gcd(V, gFinal) (all mult>=2 factors), and let W1 = polyDivExact1D(V, U) (mult==1 factors).
+			// Actually if we use polyExtendedGCD(D, W1) when W1.degree() > 0, we separate curP/curQ = P1/W1 + P2/D_part where D_part = curQ / W1 only has multiplicity >= 2 factors!
+			W1 := polyDivExact1D(V, func() *univariatePoly {
+				u, _ := polyGCD1D(V, gFinal)
+				return u
+			}())
+			if W1 != nil && W1.degree() > 0 {
+				Dpart := polyDivExact1D(curQ, W1)
+				S, T, G, ok := polyExtendedGCD(W1, Dpart)
+				if !ok || G == nil || G.degree() > 0 {
+					break
+				}
+				// S*W1 + T*Dpart = 1 => curP/curQ = (curP*T)/W1 + (curP*S)/Dpart
+				_, rem1, ok1 := polyDivide(polyMul1D(curP, T), W1)
+				_, rem2, ok2 := polyDivide(polyMul1D(curP, S), Dpart)
+				if !ok1 || !ok2 {
+					break
+				}
+				// Now rem1/W1 is already square-free! Save it for B, and continue reducing rem2/Dpart:
+				// For simplicity, only handle pure mult>=2 or single-step here if W1==1; if W1>1, fallback if needed.
+				_ = rem1
+				_ = rem2
+				break
+			}
+			// Now W1.degree() == 0, meaning EVERY factor of curQ has multiplicity >= 2!
+			// Let W = polySub1D(polyDivExact1D(polyDeriv1D(curQ), gFinal), polyDeriv1D(V))
+			qDerivDivG := polyDivExact1D(polyDeriv1D(curQ), gFinal)
+			if qDerivDivG == nil {
+				break
+			}
+			W := polySub1D(qDerivDivG, polyDeriv1D(V))
+			negW := polySub1D(&univariatePoly{varName: varName, coeffs: []ast.Node{mustRational(0, 1)}}, W)
+			// Solve S * (-W) + T * V = 1 => B = (curP * S) mod V
+			S, _, G, ok := polyExtendedGCD(negW, V)
+			if !ok || G == nil || G.degree() > 0 {
+				break
+			}
+			_, Bpoly, okDiv := polyDivide(polyMul1D(curP, S), V)
+			if !okDiv {
+				break
+			}
+			// gPart = Bpoly / gFinal
+			if !isPolyZero(Bpoly) {
+				gNumNode := Bpoly.toNode()
+				gDenNode := gFinal.toNode()
+				gTerm, _ := simplifyMul([]ast.Node{gNumNode, &ast.PowNode{Base: gDenNode, Exp: mustRational(-1, 1)}})
+				gParts = append(gParts, gTerm)
+			}
+			// New numerator: (curP - Bpoly' * V + Bpoly * W) / V ... wait:
+			// (B/gFinal)' = (B'*gFinal - B*gFinal')/gFinal^2 = (B'*V - B*W) / (V * gFinal)
+			// So curP/(V*gFinal) - (B/gFinal)' = (curP - B'*V + B*W) / (V*gFinal)
+			// Wait: if (curP - B'*V + B*W) is divisible by V, then remainder is A_new / gFinal!
+			// Let's check sign: curP + B*W - B'*V = curP - B*(-W) - B'*V. Since B*(-W) = curP (mod V), curP + B*W = 0? No!
+			// B = (curP * S) mod V and S*(-W) = 1 (mod V) => B*(-W) = curP (mod V) => curP - B*(-W) = curP + B*W = 0 (mod V)!
+			// Yes!! So diffNum = curP + B*W - B'*V is ALWAYS divisible by V!
+			diffNum := polySub1D(polyAdd1D(curP, polyMul1D(Bpoly, W)), polyMul1D(polyDeriv1D(Bpoly), V))
+			nextP := polyDivExact1D(diffNum, V)
+			if nextP == nil {
+				break
+			}
+			curP = nextP
+			curQ = gFinal
+			dFinal = polyDeriv1D(curQ)
+			gFinal, _ = polyGCD1D(curQ, dFinal)
+		}
+	}
+
+	if gFinal != nil && gFinal.degree() > 0 {
+		return nil, nil, nil, fmt.Errorf("%s", i18n.T("integral.err_hermite_reduction_failed", curQ.toNode().String()))
+	}
+
 	B = curQ
-	if gFinal.degree() > 0 {
-		B = polyDivExact1D(curQ, gFinal)
-	}
-	A = polyDivExact1D(curP, gFinal)
-	if A == nil {
-		A = curP
-	}
+	A = curP
 
 	var gTotal ast.Node = mustRational(0, 1)
 	if len(gParts) > 0 {

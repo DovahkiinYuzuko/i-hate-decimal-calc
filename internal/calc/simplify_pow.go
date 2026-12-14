@@ -69,6 +69,11 @@ func simplifyPowWithEnv(base, exp Node, env *Env) (Node, error) {
 		return NewPow(base, exp)
 	}
 
+	// QuantityNode^Rational: delegate to evalQuantityPow so matrix/simplifier paths fold unit dimensions
+	if qBase, ok := base.(*QuantityNode); ok && expIsRat {
+		return evalQuantityPow(qBase, ratExp)
+	}
+
 	// base^0 = 1
 	if expIsRat && ratExp.Val.Sign() == 0 {
 		return mustRational(1, 1), nil
@@ -140,6 +145,14 @@ func simplifyPowWithEnv(base, exp Node, env *Env) (Node, error) {
 				return nil, err
 			}
 			return simplifyMul([]Node{radPow, s})
+		}
+	}
+
+	// Pow^Integer: (A^m)^n = A^(m*n) when m and n are integers
+	if innerPow, ok := base.(*PowNode); ok && expIsRat && ratExp.Val.IsInt() {
+		if innerExp, okInner := innerPow.Exp.(*RationalNode); okInner && innerExp.Val.IsInt() {
+			combinedExp := new(big.Rat).Mul(innerExp.Val, ratExp.Val)
+			return simplifyPowWithEnv(innerPow.Base, &RationalNode{Val: combinedExp}, env)
 		}
 	}
 

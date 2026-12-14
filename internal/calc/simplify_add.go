@@ -51,6 +51,43 @@ func simplifyAddWithGuard(terms []Node, allowClosedDomain bool) (Node, error) {
 		}
 	}
 
+	// 1.3. Handle QuantityNode terms via evalQuantityAdd (ignoring pure dimensionless zero)
+	hasQuantity := false
+	allQtyOrZero := true
+	for _, t := range flatTerms {
+		if _, ok := t.(*QuantityNode); ok {
+			hasQuantity = true
+		} else if !isZero(t) {
+			allQtyOrZero = false
+		}
+	}
+	if hasQuantity && allQtyOrZero {
+		var acc *QuantityNode
+		for _, t := range flatTerms {
+			q, isQ := t.(*QuantityNode)
+			if !isQ {
+				continue
+			}
+			if acc == nil {
+				acc = q
+				continue
+			}
+			next, err := evalQuantityAdd(acc, q)
+			if err != nil {
+				return nil, err
+			}
+			qNext, ok := next.(*QuantityNode)
+			if !ok {
+				return next, nil
+			}
+			acc = qNext
+		}
+		if acc == nil {
+			return mustRational(0, 1), nil
+		}
+		return acc, nil
+	}
+
 	// 1.5. Check if any term is a MatrixNode
 	var firstMatrix *MatrixNode
 	for _, t := range flatTerms {

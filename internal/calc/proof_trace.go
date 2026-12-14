@@ -415,6 +415,35 @@ func ConvertCertificateToProofTrace(cert Certificate) (*ProofTrace, error) {
 		})
 		return trace, nil
 
+	case *RecurrenceCertificate:
+		trace := NewProofTrace(c.RecurrenceNode, c.SolutionNode)
+		trace.Metadata["domain"] = string(c.Domain())
+		trace.Metadata["equation"] = c.CheckEquation()
+		trace.AddStep(ProofStep{
+			Before:          c.RecurrenceNode,
+			After:           c.SolutionNode,
+			Rule:            "Recurrence",
+			RuleDescription: c.Details(),
+			Residual:        c.Residual(),
+			IsSelfVerified:  c.IsVerified(),
+		})
+		return trace, nil
+
+	case *LPCertificate:
+		trace := NewProofTrace(c.OriginalExpr, c.SolutionNode)
+		trace.Metadata["domain"] = string(c.Domain())
+		trace.Metadata["equation"] = c.EquationString()
+		trace.Metadata["lp_status"] = c.Status
+		trace.AddStep(ProofStep{
+			Before:          c.OriginalExpr,
+			After:           c.SolutionNode,
+			Rule:            "SimplexDuality",
+			RuleDescription: c.Details(),
+			Residual:        c.Residual(),
+			IsSelfVerified:  c.IsVerified(),
+		})
+		return trace, nil
+
 	default:
 		// Generic fallback for any Certificate
 		trace := NewProofTrace(nil, nil)

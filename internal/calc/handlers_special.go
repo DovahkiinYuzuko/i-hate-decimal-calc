@@ -83,6 +83,16 @@ func handleInterval(args []Node, env *Env) (Node, error) {
 			evalEps = args[1]
 		}
 		if rat, ok := evalEps.(*RationalNode); ok {
+			// If both arguments are rational constants, interpret interval(low, high) as a closed interval [low, high]
+			if lowRat, okL := evalExpr.(*RationalNode); okL {
+				if lowRat.Val.Cmp(rat.Val) > 0 {
+					return nil, NewDomainError("interval.err_invalid_bounds", "", lowRat.Val.RatString(), rat.Val.RatString())
+				}
+				return NewIntervalNode(lowRat.Val, rat.Val), nil
+			}
+			if rat.Val.Sign() <= 0 {
+				return nil, fmt.Errorf("%s", i18n.T("interval.err_invalid_epsilon", evalEps.String()))
+			}
 			eps = rat.Val
 		} else {
 			return nil, fmt.Errorf("%s", i18n.T("interval.err_invalid_epsilon", evalEps.String()))

@@ -91,6 +91,26 @@ func simplifyMul(factors []Node) (Node, error) {
 	radicandProduct := big.NewInt(1)
 	hasRadicand := false
 
+	// Handle QuantityNode factors directly via evalQuantityMul
+	hasQuantity := false
+	for _, f := range flatFactors {
+		if _, ok := f.(*QuantityNode); ok {
+			hasQuantity = true
+			break
+		}
+	}
+	if hasQuantity && len(flatFactors) > 0 {
+		acc := flatFactors[0]
+		for i := 1; i < len(flatFactors); i++ {
+			next, err := evalQuantityMul(acc, flatFactors[i])
+			if err != nil {
+				return nil, err
+			}
+			acc = next
+		}
+		return acc, nil
+	}
+
 	var otherFactors []Node
 	complexFactors := []*ComplexNode{}
 

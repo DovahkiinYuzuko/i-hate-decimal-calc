@@ -39,7 +39,7 @@ func TestEvalZTrans_BasicSignals(t *testing.T) {
 		{
 			name:     "ramp n -> z / (z - 1)^2",
 			expr:     "ztrans(n, n, z)",
-			expected: "z * (-1 + z)^2^-1",
+			expected: "z * (-1 + z)^-2",
 		},
 		{
 			name:     "shifted delta(n-1) -> z^(-1)",

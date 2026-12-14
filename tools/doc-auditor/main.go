@@ -34,7 +34,7 @@ type AuditIssue struct {
 	Category string
 	Symbol   string
 	Severity string // "ERROR", "WARNING"
-	Type     string // "MISSING_REGISTRY", "GHOST_SYMBOL", "ARG_COUNT_MISMATCH", "PARSE_FAILURE", "EVAL_FAILURE"
+	Type     string // "MISSING_REGISTRY", "GHOST_SYMBOL", "ARG_COUNT_MISMATCH", "PARSE_FAILURE", "EVAL_FAILURE", "NOOP_EXAMPLE", "I18N_KEY_LEAK"
 	Message  string
 	Example  string
 }
@@ -82,6 +82,28 @@ var knownNonFunctionDocItems = map[string]bool{
 }
 
 var optArgPattern = regexp.MustCompile(`,?\s*\[([a-zA-Z0-9_]+)\]`)
+var docI18nLeakPattern = regexp.MustCompile(`\b(?:algebra|approx|arena|ast|cad|calculus|cfrac|cli|coding|complex|concurrent|cubic|diophantine|domain|eigen|elliptic|errors|explain|fn|fourier|fps|galois|game|geometry|gosper|graph|handlers|hensel|integral|interval|iztrans|kovacic|laplace|lean|lll|lp|matrix|matrix_integer|meta|ode|padic|parser|piecewise|plot|plot3d|poly|primitive_element|prob|proof_trace|puiseux|qe|quartic|rational|registry|resultant|rewrite|rsolve|simplify|sturm|trace|transcendental|updater|vector|verify|warnings|ztrans)\.[a-z][a-z0-9_]+\b`)
+
+var schematicPlaceholderVars = map[string]bool{
+	"expr": true, "expr1": true, "expr2": true, "poly": true, "poly1": true, "poly2": true,
+	"eq": true, "eqs": true, "var": true, "vars": true, "mat": true, "matrix": true,
+	"vec": true, "list": true, "fn": true, "func": true, "pred": true, "rep": true,
+	"min_poly": true, "alg_node": true, "base": true, "cond": true, "body": true,
+	"lhs": true, "rhs": true, "step": true, "start": true, "end": true, "order": true,
+	"digits": true, "eps": true, "target": true, "pat": true, "rule": true, "rules": true,
+	"adj": true, "graph": true, "obj": true, "constraints": true, "formula": true,
+	"max": true, "min": true, "seed": true, "r1": true, "r2": true, "m1": true, "m2": true,
+	"z": true, "u": true, "v": true, "F": true, "c1": true, "c2": true, "p1": true, "p2": true, "p3": true,
+	"prior": true, "likelihood": true, "marginal": true, "circuit": true, "numQubits": true, "strict": true,
+	"n": true, "k": true, "m": true, "p": true, "q": true, "a": true, "b": true, "c": true, "d": true,
+	"D": true, "A": true, "B": true, "L": true, "P": true, "Q": true, "M": true, "N": true,
+}
+
+var intentionalSymbolicFuncs = map[string]bool{
+	"rule": true, "replace": true, "rewrite": true, "assume": true,
+	"sin": true, "cos": true, "tan": true, "exp": true, "ln": true, "log": true, "sqrt": true,
+	"abs": true, "cbrt": true, "delta": true, "lambert_w": true, "erf": true,
+}
 
 func main() {
 	specsPath := filepath.Join("docs", "references", "dist", "doc_specs.json")
@@ -259,13 +281,35 @@ func validateExample(lang, category string, names []string, example string, regM
 		}
 	}
 
-	// Light evaluation smoke test
+	isSchematic := strings.Contains(example, "...") || optArgPattern.MatchString(example)
+
+	// Light evaluation smoke test & concrete Doctest / No-op detection
 	env := calc.NewEnv()
-	_, evalErr := calc.EvalWithEnv(node, env)
+	res, evalErr := calc.EvalWithEnv(node, env)
 	if evalErr != nil {
 		errMsg := evalErr.Error()
-		// Detect genuine documentation bugs (e.g. using 'i' as loop variable, syntax mismatch)
-		if strings.Contains(errMsg, "imaginary unit") || strings.Contains(errMsg, "invalid digit") || strings.Contains(errMsg, "syntax error") {
+		if docI18nLeakPattern.MatchString(errMsg) {
+			*issues = append(*issues, AuditIssue{
+				Language: lang,
+				Category: category,
+				Symbol:   primaryName,
+				Severity: "ERROR",
+				Type:     "I18N_KEY_LEAK",
+				Example:  example,
+				Message:  fmt.Sprintf("Raw i18n key leaked in documentation example error: %v", evalErr),
+			})
+		}
+		if !isSchematic && !containsSchematicPlaceholder(node) {
+			*issues = append(*issues, AuditIssue{
+				Language: lang,
+				Category: category,
+				Symbol:   primaryName,
+				Severity: "ERROR",
+				Type:     "EVAL_FAILURE",
+				Example:  example,
+				Message:  fmt.Sprintf("Concrete documentation example failed evaluation: %v", evalErr),
+			})
+		} else if strings.Contains(errMsg, "imaginary unit") || strings.Contains(errMsg, "invalid digit") || strings.Contains(errMsg, "syntax error") {
 			*issues = append(*issues, AuditIssue{
 				Language: lang,
 				Category: category,
@@ -276,7 +320,65 @@ func validateExample(lang, category string, names []string, example string, regM
 				Message:  fmt.Sprintf("Documentation example causes evaluation error: %v", evalErr),
 			})
 		}
+		return
 	}
+
+	if res != nil {
+		outStr := calc.Format(res)
+		if docI18nLeakPattern.MatchString(outStr) {
+			*issues = append(*issues, AuditIssue{
+				Language: lang,
+				Category: category,
+				Symbol:   primaryName,
+				Severity: "ERROR",
+				Type:     "I18N_KEY_LEAK",
+				Example:  example,
+				Message:  fmt.Sprintf("Raw i18n key leaked in documentation example output: %s", outStr),
+			})
+		}
+		if !isSchematic && !containsSchematicPlaceholder(node) {
+			if fnNode, ok := node.(*calc.FuncNode); ok && !intentionalSymbolicFuncs[strings.ToLower(fnNode.Name)] {
+				if resFn, ok2 := res.(*calc.FuncNode); ok2 && strings.EqualFold(resFn.Name, fnNode.Name) && res.Equal(node) {
+					*issues = append(*issues, AuditIssue{
+						Language: lang,
+						Category: category,
+						Symbol:   primaryName,
+						Severity: "ERROR",
+						Type:     "NOOP_EXAMPLE",
+						Example:  example,
+						Message:  fmt.Sprintf("Concrete documentation example returned unevaluated no-op: %s", outStr),
+					})
+				} else if len(fnNode.Args) > 0 && res.Equal(fnNode.Args[0]) && len(fnNode.Args) > 1 {
+					*issues = append(*issues, AuditIssue{
+						Language: lang,
+						Category: category,
+						Symbol:   primaryName,
+						Severity: "ERROR",
+						Type:     "NOOP_EXAMPLE",
+						Example:  example,
+						Message:  fmt.Sprintf("Concrete documentation example returned first argument unchanged (likely no-op): %s", outStr),
+					})
+				}
+			}
+		}
+	}
+}
+
+func containsSchematicPlaceholder(n calc.Node) bool {
+	found := false
+	calc.Walk(n, func(sub calc.Node) bool {
+		if found {
+			return false
+		}
+		if v, ok := sub.(*calc.VarNode); ok {
+			if schematicPlaceholderVars[v.Name] {
+				found = true
+				return false
+			}
+		}
+		return true
+	})
+	return found
 }
 
 func generateAuditReport(reportPath string, issues []AuditIssue) {
@@ -295,7 +397,7 @@ func generateAuditReport(reportPath string, issues []AuditIssue) {
 		byType[issue.Type] = append(byType[issue.Type], issue)
 	}
 
-	typeOrder := []string{"MISSING_REGISTRY", "ARG_COUNT_MISMATCH", "PARSE_FAILURE", "EVAL_FAILURE", "GHOST_SYMBOL"}
+	typeOrder := []string{"MISSING_REGISTRY", "ARG_COUNT_MISMATCH", "PARSE_FAILURE", "EVAL_FAILURE", "NOOP_EXAMPLE", "I18N_KEY_LEAK", "GHOST_SYMBOL"}
 	for _, t := range typeOrder {
 		list, ok := byType[t]
 		if !ok || len(list) == 0 {
