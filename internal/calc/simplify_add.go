@@ -147,23 +147,25 @@ func simplifyAddWithGuard(terms []Node, allowClosedDomain bool) (Node, error) {
 			if rRat, ok := v.Real.(*RationalNode); ok {
 				ratSum.Add(ratSum, rRat.Val)
 			} else if !isZero(v.Real) {
-				baseKey := v.Real.String()
+				c, baseNode := extractCoeffAndBase(v.Real)
+				baseKey := canonicalTermKey(baseNode)
 				if entry, exists := termMap[baseKey]; exists {
-					entry.coeff.Add(entry.coeff, big.NewRat(1, 1))
+					entry.coeff.Add(entry.coeff, c)
 				} else {
-					termMap[baseKey] = &termEntry{coeff: big.NewRat(1, 1), base: baseKey, node: v.Real}
+					termMap[baseKey] = &termEntry{coeff: new(big.Rat).Set(c), base: baseKey, node: baseNode}
 					termOrder = append(termOrder, baseKey)
 				}
 			}
 			if iRat, ok := v.Imag.(*RationalNode); ok {
 				imagSum.Add(imagSum, iRat.Val)
 			} else if !isZero(v.Imag) {
-				baseKey := fmt.Sprintf("(%s)*i", v.Imag.String())
+				c, baseNode := extractCoeffAndBase(v.Imag)
+				baseKey := fmt.Sprintf("(%s)*i", canonicalTermKey(baseNode))
 				if entry, exists := termMap[baseKey]; exists {
-					entry.coeff.Add(entry.coeff, big.NewRat(1, 1))
+					entry.coeff.Add(entry.coeff, c)
 				} else {
-					pureImag := NewComplex(mustRational(0, 1), v.Imag)
-					termMap[baseKey] = &termEntry{coeff: big.NewRat(1, 1), base: baseKey, node: pureImag}
+					pureImag := NewComplex(mustRational(0, 1), baseNode)
+					termMap[baseKey] = &termEntry{coeff: new(big.Rat).Set(c), base: baseKey, node: pureImag}
 					termOrder = append(termOrder, baseKey)
 				}
 			}
@@ -178,32 +180,12 @@ func simplifyAddWithGuard(terms []Node, allowClosedDomain bool) (Node, error) {
 			}
 
 		case *MulNode:
-			// Check if v is Coeff * Base
-			if len(v.Factors) >= 2 {
-				if r, ok := v.Factors[0].(*RationalNode); ok {
-					var rest []Node
-					rest = append(rest, v.Factors[1:]...)
-					var baseNode Node
-					if len(rest) == 1 {
-						baseNode = rest[0]
-					} else {
-						baseNode = NewMul(rest)
-					}
-					baseKey := canonicalTermKey(baseNode)
-					if entry, exists := termMap[baseKey]; exists {
-						entry.coeff.Add(entry.coeff, r.Val)
-					} else {
-						termMap[baseKey] = &termEntry{coeff: new(big.Rat).Set(r.Val), base: baseKey, node: baseNode}
-						termOrder = append(termOrder, baseKey)
-					}
-					continue
-				}
-			}
-			baseKey := canonicalTermKey(v)
+			c, baseNode := extractCoeffAndBase(v)
+			baseKey := canonicalTermKey(baseNode)
 			if entry, exists := termMap[baseKey]; exists {
-				entry.coeff.Add(entry.coeff, big.NewRat(1, 1))
+				entry.coeff.Add(entry.coeff, c)
 			} else {
-				termMap[baseKey] = &termEntry{coeff: big.NewRat(1, 1), base: baseKey, node: v}
+				termMap[baseKey] = &termEntry{coeff: new(big.Rat).Set(c), base: baseKey, node: baseNode}
 				termOrder = append(termOrder, baseKey)
 			}
 
@@ -278,5 +260,19 @@ func canonicalTermKey(n Node) string {
 	}
 	sort.Strings(factorStrs)
 	return strings.Join(factorStrs, "*")
+}
+
+// extractCoeffAndBase splits a RationalNode * Base product into its rational coefficient and base node.
+func extractCoeffAndBase(n Node) (*big.Rat, Node) {
+	if mul, ok := n.(*MulNode); ok && len(mul.Factors) >= 2 {
+		if r, okRat := mul.Factors[0].(*RationalNode); okRat {
+			rest := mul.Factors[1:]
+			if len(rest) == 1 {
+				return new(big.Rat).Set(r.Val), rest[0]
+			}
+			return new(big.Rat).Set(r.Val), NewMul(rest)
+		}
+	}
+	return big.NewRat(1, 1), n
 }
 
